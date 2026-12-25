@@ -1,0 +1,87 @@
+{
+  "appId": "jp.japanlife.app",
+  "version": "1.0.0",
+  "defaultLocale": "vi",
+  "locales": {
+    "vi": {
+      "localeName": "Tiếng Việt",
+      "title": "JAPAN LIFE: Sống & Học Nhật",
+      "shortDescription": "Cẩm nang sống tại Nhật, học JLPT/JFT/Tokutei, SRS & tiện ích ngoại tuyến.",
+      "fullDescription": "JAPAN LIFE là ứng dụng đa ngôn ngữ (10 ngôn ngữ) hoạt động ngoại tuyến, đồng hành cùng người Việt và cộng đồng quốc tế sinh sống, học tập và làm việc tại Nhật Bản.\n\nTÍNH NĂNG ĐỜI SỐNG THIẾT YẾU\n• Lịch phân loại rác, nhắc nhở gia hạn thẻ Zairyu & việc cần làm theo địa phương.\n• Sổ tay tình huống khẩn cấp (gọi nhanh 119 / 110 / #7119 kèm mẫu câu tiếng Nhật).\n• Thời tiết 7 ngày & quy đổi tỷ giá Yên Nhật (JPY) có bộ nhớ đệm ngoại tuyến.\n• Hướng dẫn thủ tục hành chính kèm liên kết cổng thông tin chính thức (ISA, Digital Agency, NTA).\n\nHỌC TIẾNG NHẬT & JAPAN ACADEMY\n• Ôn từ vựng và Kanji bằng phương pháp lặp lại ngắt quãng SRS.\n• Luyện thi JLPT N5–N2, JFT-Basic A2 và Tokutei Ginou (Thực phẩm, Điều dưỡng).\n• Video bài giảng dạng slide kèm bản chép lời và tài liệu sổ tay tra cứu nhanh.\n\nƯU TIÊN QUYỀN RIÊNG TƯ & NGOẠI TUYẾN\n• Không cần tạo tài khoản đám mây, không quảng cáo, không theo dõi người dùng.\n• Toàn bộ dữ liệu học tập lưu cục bộ trên thiết bị — dễ dàng sao lưu JSON hoặc xóa sạch bất cứ lúc nào.\n• Phiên bản 1.0.0 mở khóa miễn phí toàn bộ nội dung học tập cốt lõi.",
+      "keywords": "tiếng nhật,JLPT,JFT,Tokutei,Nhật Bản,từ vựng,SRS,thời tiết,tỷ giá yên,phân loại rác,du học,kỹ sư",
+      "releaseNotes": "Ra mắt JAPAN LIFE v1.0.0: hỗ trợ 10 ngôn ngữ, hoạt động ngoại tuyến, cẩm nang đời sống Nhật Bản, luyện thi JLPT/JFT-Basic/Tokutei Ginou và ôn thẻ SRS."
+    },
+    "ja": {
+      "localeName": "日本語",
+      "title": "JAPAN LIFE：日本生活・学習",
+      "shortDescription": "日本生活ガイド、JLPT/JFT/特定技能対策、SRS単語学習をオフラインで。",
+      "fullDescription": "JAPAN LIFEは、日本で暮らす・学ぶ・働く外国人のための10言語対応・オフライン優先の生活＆日本語学習アプリです。\n\n毎日の生活サポート\n• ゴミ分別カレンダー、在留カード更新リマインダー、生活チェックリスト。\n• 緊急フレーズ集（119・110・#7119の発信前確認とそのまま見せる日本語表現）。\n• 7日間天気予報と日本円（JPY）為替換算（オフラインキャッシュ対応）。\n• 役所・マイナンバー・税金・銀行手続きガイド（出入国在留管理庁・デジタル庁・国税庁の公式リンク付き）。\n\n日本語学習・JAPAN ACADEMY\n• 間隔反復（SRS）フラッシュカードで語彙・漢字を効率よく定着。\n• JLPT N5〜N2、JFT-Basic A2、特定技能（外食・介護）の模擬テスト対策。\n• スライド形式のレッスンと復習メモでスキマ時間に学習。\n\nプライバシー＆オフライン設計\n• アカウント登録不要・広告なし・トラッキングなし。\n• 学習履歴や設定は端末内に保存され、JSONエクスポートや一括削除が可能です。\n• バージョン1.0.0は全コンテンツ無料でお使いいただけます。",
+      "keywords": "日本生活,日本語,JLPT,JFT,特定技能,フラッシュカード,SRS,ゴミ分別,為替,天気,在留カード,防災",
+      "releaseNotes": "JAPAN LIFE v1.0.0公開：10言語対応、オフライン優先、生活ガイド、JLPT/JFT-Basic/特定技能対策、SRS単語帳を搭載しました。"
+    },
+    "en": {
+      "localeName": "English",
+      "title": "JAPAN LIFE: Live & Study JP",
+      "shortDescription": "Offline Japan life guide, JLPT/JFT/SSW prep, SRS flashcards & daily tools.",
+      "fullDescription": "JAPAN LIFE is an offline-first companion in 10 languages for international residents, students, and workers living in Japan.\n\nESSENTIAL DAILY-LIFE TOOLS\n• Trash sorting calendar, Zairyu Card renewal reminders, and newcomer checklists.\n• Emergency phrasebook with quick dial guidance (119 / 110 / #7119) and bilingual cards.\n• 7-day Japan weather forecast and JPY currency converter with offline fallback.\n• Step-by-step municipal, My Number, tax, and banking guides linked to official portals (ISA, Digital Agency, NTA).\n\nJAPANESE STUDY & ACADEMY\n• Spaced Repetition (SRS) flashcards for vocabulary and Kanji retention.\n• Mock exams for JLPT N5–N2, JFT-Basic A2, and Tokutei Ginou / SSW (Food Service, Nursing Care).\n• Slide-based lessons, transcripts, and pocket reference guides.\n\nOFFLINE-FIRST & PRIVACY-FIRST\n• No cloud account required, zero ads, and zero cross-app tracking.\n• All notes and progress stay on your device with JSON backup export and one-tap reset.\n• Version 1.0.0 unlocks all core lessons and practice packs completely free.",
+      "keywords": "japan life,JLPT,JFT-Basic,Tokutei Ginou,SSW,learn japanese,SRS,flashcards,kanji,trash,yen,tokyo",
+      "releaseNotes": "Initial launch of JAPAN LIFE v1.0.0 with 10 languages, offline-first daily utilities, JLPT/JFT-Basic/SSW exam prep, and SRS flashcards."
+    },
+    "zh-CN": {
+      "localeName": "简体中文",
+      "title": "JAPAN LIFE：日本生活与日语",
+      "shortDescription": "10语种离线日本生活指南、JLPT/JFT/特定技能备考与SRS单词记忆。",
+      "fullDescription": "JAPAN LIFE是一款支持10种语言、离线优先的日本生活与日语学习助手，专为在日留学生、职场人士和居民打造。\n\n在日生活实用工具\n• 垃圾分类日历、在留卡续签提醒与新生入国清单。\n• 紧急情况双语卡片（119 / 110 / #7119 快捷拨号指引）。\n• 7天日本天气预报与日元（JPY）汇率换算，支持离线缓存。\n• 市政手续、My Number、税务及银行指南，直达日本官方门户网站。\n\n日语学习与学院课程\n• 科学间隔重复（SRS）闪卡，高效记忆词汇与汉字。\n• 覆盖JLPT N5–N2、JFT-Basic A2及特定技能（餐饮、介护）模拟考试。\n• 图文幻灯片课程与学习笔记，随时随地离线复习。\n\n隐私安全\n• 无需注册云端账号、无广告、无跨应用追踪。\n• 学习进度和设置仅保存在本机，支持JSON导出备份与一键清空。\n• 1.0.0版本全部核心内容免费开放。",
+      "keywords": "日本生活,日语学习,JLPT,JFT,特定技能,背单词,SRS,汉字,垃圾分类,日元汇率,日本天气,东京",
+      "releaseNotes": "JAPAN LIFE v1.0.0正式发布：支持10种语言离线使用，提供日本生活工具、JLPT/JFT/特定技能备考与SRS闪卡。"
+    },
+    "ko": {
+      "localeName": "한국어",
+      "title": "JAPAN LIFE: 일본 생활·일본어",
+      "shortDescription": "10개 언어 오프라인 일본 생활 가이드, JLPT·JFT·특정기능 및 SRS 학습.",
+      "fullDescription": "JAPAN LIFE는 일본에 거주·유학·취업하는 분들을 위한 10개 언어 지원 오프라인 우선 생활 및 일본어 학습 앱입니다.\n\n필수 일본 생활 도구\n• 쓰레기 분리수거 캘린더, 재류카드 갱신 알림 및 초기 정착 체크리스트.\n• 긴급 상황 회화 카드(119 / 110 / #7119 전화 안내 및 일본어 문구).\n• 7일 일본 날씨 예보 및 엔화(JPY) 환율 계산기(오프라인 캐시 지원).\n• 구청 절차, 마이넘버, 세금, 은행 안내 및 일본 공식 기관 링크 제공.\n\n일본어 학습 & 아카데미\n• 간격 반복(SRS) 플래시카드로 어휘와 한자를 체계적으로 복습.\n• JLPT N5–N2, JFT-Basic A2, 특정기능(외식·개호) 모의고사 대비.\n• 슬라이드형 강의와 스크립트로 언제 어디서나 간편하게 학습.\n\n개인정보 보호\n• 계정 가입 불필요, 광고 없음, 사용자 추적 없음.\n• 모든 데이터는 기기에 안전하게 저장되며 JSON 백업 및 삭제를 지원합니다.\n• 1.0.0 버전은 핵심 학습 콘텐츠를 무료로 제공합니다.",
+      "keywords": "일본생활,일본어,JLPT,JFT,특정기능,SRS,단어장,한자,분리수거,엔화환율,일본날씨,유학",
+      "releaseNotes": "JAPAN LIFE v1.0.0 출시: 10개 언어 지원, 오프라인 일본 생활 가이드, JLPT/JFT/특정기능 모의고사 및 SRS 학습."
+    },
+    "fil": {
+      "localeName": "Filipino (Tagalog)",
+      "title": "JAPAN LIFE: Buhay sa Japan",
+      "shortDescription": "Offline gabay sa Japan, JLPT/JFT/SSW review, SRS cards at daily tools.",
+      "fullDescription": "Ang JAPAN LIFE ay isang offline-first na app sa 10 wika para sa mga Pilipino at dayuhang naninirahan, nag-aaral, at nagtatrabaho sa Japan.\n\nMGA TOOL SA ARAW-ARAW NA BUHAY\n• Iskedyul ng pagtatapon ng basura, paalala sa Zairyu Card, at checklist.\n• Emergency phrasebook para sa 119 / 110 / #7119 na may madaling maintindihang Hapones.\n• 7-araw na ulat panahon sa Japan at JPY currency converter na gumagana offline.\n• Gabay sa city hall, My Number, buwis, at bangko na may opisyal na link.\n\nPAG-AARAL NG HAPON AT ACADEMY\n• SRS flashcards para mas mabilis matandaan ang bokabularyo at Kanji.\n• Mock exams para sa JLPT N5–N2, JFT-Basic A2, at Tokutei Ginou / SSW.\n• Mga slide lesson at talaan ng aralin na maaaring basahin offline.\n\nLIGTAS AT PRIBADO\n• Walang kinakailangang account, walang ads, at walang tracking.\n• Naka-save lamang sa iyong device ang data; may JSON backup at reset.\n• Libre ang lahat ng pangunahing nilalaman sa bersyon 1.0.0.",
+      "keywords": "japan,JLPT,JFT,Tokutei Ginou,SSW,nihongo,SRS,flashcards,basura,yen,panahon,ofw japan",
+      "releaseNotes": "Unang labas ng JAPAN LIFE v1.0.0: 10 wika, offline na gabay sa Japan, JLPT/JFT/SSW mock exams at SRS flashcards."
+    },
+    "ne": {
+      "localeName": "नेपाली",
+      "title": "JAPAN LIFE: जापान जीवन र भाषा",
+      "shortDescription": "अफलाइन जापान गाइड, JLPT/JFT/SSW तयारी, SRS कार्ड र दैनिक उपकरणहरू।",
+      "fullDescription": "JAPAN LIFE जापानमा बसोबास, अध्ययन र काम गर्नेहरूका लागि १० भाषामा उपलब्ध अफलाइन-मैत्री साथी एप हो।\n\nदैनिक जीवनका आवश्यक उपकरण\n• फोहोर वर्गीकरण पात्रो, जाइर्यु कार्ड नवीकरण रिमाइन्डर र चेकलिस्ट।\n• आपत्कालीन संवाद कार्ड (११९ / ११० / #७११९ कल मार्गदर्शन र जापानी वाक्य)।\n• ७ दिने जापानको मौसम र अफलाइन क्याससहितको JPY मुद्रा विनिमय दर।\n• नगरपालिका, माइ नम्बर, कर र बैंक प्रक्रियाको आधिकारिक लिङ्कसहितको गाइड।\n\nजापानी भाषा अध्ययन र एकेडेमी\n• शब्दभण्डार र कान्जी स्मरणका लागि SRS फ्ल्याशकार्डहरू।\n• JLPT N5–N2, JFT-Basic A2 र Tokutei Ginou (SSW) अभ्यास परीक्षाहरू।\n• अफलाइन पढ्न मिल्ने स्लाइड पाठ र अध्ययन नोटहरू।\n\nगोपनीयता र सुरक्षा\n• खाता खोल्नु नपर्ने, विज्ञापनरहित र ट्र्याकिङरहित एप।\n• सबै डेटा तपाईंको डिभाइसमा मात्र सुरक्षित हुन्छ; JSON ब्याकअप र रिसेट सुविधा उपलब्ध छ।\n• संस्करण 1.0.0 मा सबै मुख्य सामग्री निःशुल्क उपलब्ध छ।",
+      "keywords": "japan life,JLPT,JFT,Tokutei,SSW,japanese,nepali,SRS,flashcard,yen,weather,tokyo",
+      "releaseNotes": "JAPAN LIFE v1.0.0 सार्वजनिक: १० भाषा, अफलाइन गाइड, JLPT/JFT/SSW तयारी र SRS फ्ल्याशकार्ड सुविधा।"
+    },
+    "id": {
+      "localeName": "Bahasa Indonesia",
+      "title": "JAPAN LIFE: Hidup di Jepang",
+      "shortDescription": "Panduan Jepang offline, JLPT/JFT/Tokutei, SRS kartu & utilitas harian.",
+      "fullDescription": "JAPAN LIFE adalah aplikasi pendamping offline-first dalam 10 bahasa bagi warga, pelajar, dan pekerja Indonesia maupun internasional di Jepang.\n\nALAT KEHIDUPAN SEHARI-HARI\n• Kalender pilah sampah, pengingat perpanjangan Kartu Zairyu, dan daftar cek.\n• Buku frasa darurat (119 / 110 / #7119) lengkap dengan kalimat bahasa Jepang.\n• Prakiraan cuaca Jepang 7 hari dan konverter kurs JPY dengan cache offline.\n• Panduan balai kota, My Number, pajak, dan bank terhubung ke portal resmi.\n\nBELAJAR BAHASA JEPANG & ACADEMY\n• Flashcard Spaced Repetition (SRS) untuk menghafal kosakata dan Kanji.\n• Simulasi ujian JLPT N5–N2, JFT-Basic A2, dan Tokutei Ginou (Kuliner & Kaigo).\n• Materi slide dan catatan belajar yang siap diakses tanpa internet.\n\nPRIVASI & OFFLINE\n• Tanpa daftar akun cloud, tanpa iklan, dan tanpa pelacakan pengguna.\n• Seluruh data tersimpan lokal di perangkat dengan ekspor JSON dan hapus data.\n• Versi 1.0.0 membuka seluruh materi inti secara gratis.",
+      "keywords": "hidup di jepang,JLPT,JFT,Tokutei Ginou,SSW,bahasa jepang,SRS,kanji,sampah,kurs yen,cuaca",
+      "releaseNotes": "Rilis perdana JAPAN LIFE v1.0.0: 10 bahasa, panduan offline di Jepang, latihan JLPT/JFT/Tokutei, dan flashcard SRS."
+    },
+    "my": {
+      "localeName": "မြန်မာဘာသာ",
+      "title": "JAPAN LIFE: ဂျပန်နေထိုင်မှု",
+      "shortDescription": "အော့ဖ်လိုင်း ဂျပန်လမ်းညွှန်၊ JLPT/JFT/Tokutei၊ SRS ကတ်နှင့် အသုံးဝင်ကိရိယာ။",
+      "fullDescription": "JAPAN LIFE သည် ဂျပန်နိုင်ငံတွင် နေထိုင်၊ ပညာသင်ကြား၊ အလုပ်လုပ်ကိုင်သူများအတွက် ဘာသာစကား ၁၀ မျိုးဖြင့် အော့ဖ်လိုင်းအသုံးပြုနိုင်သော လမ်းညွှန်နှင့် ဂျပန်စာသင်ကြားရေးအက်ပ်ဖြစ်သည်။\n\nနေ့စဉ်လူနေမှု အသုံးဝင်ကိရိယာများ\n• အမှိုက်ခွဲပစ်ပြက္ခဒိန်၊ Zairyu ကတ်သက်တမ်းတိုး သတိပေးချက်နှင့် လုပ်ငန်းစာရင်း။\n• အရေးပေါ်အခြေအနေသုံး စကားပြောကတ်များ (119 / 110 / #7119 လမ်းညွှန်ချက်ပါဝင်)။\n• ၇ ရက် မိုးလေဝသနှင့် JPY ငွေလဲနှုန်းတွက်စက် (အော့ဖ်လိုင်းသိမ်းဆည်းမှုပါဝင်)။\n• မြို့နယ်ရုံး၊ My Number၊ အခွန်နှင့် ဘဏ်လုပ်ငန်း လမ်းညွှန် (တရားဝင်လင့်ခ်များပါဝင်)။\n\nဂျပန်စာလေ့လာရေးနှင့် ACADEMY\n• ဝေါဟာရနှင့် Kanji များကို ထိရောက်စွာမှတ်မိစေမည့် SRS Flashcards။\n• JLPT N5–N2၊ JFT-Basic A2 နှင့် Tokutei Ginou (စားသောက်ဆိုင်/စောင့်ရှောက်ရေး) စမ်းသပ်စာမေးပွဲများ။\n• အင်တာနက်မလိုဘဲ လေ့လာနိုင်သော ဆလိုက်သင်ခန်းစာများ။\n\nကိုယ်ရေးလုံခြုံမှု\n• အကောင့်ဖွင့်ရန်မလို၊ ကြော်ငြာမပါ၊ ခြေရာခံမှုမရှိပါ။\n• အချက်အလက်အားလုံးကို စက်ထဲတွင်သာ သိမ်းဆည်းပြီး JSON အရန်သိမ်းခြင်းနှင့် ဖျက်ပစ်ခြင်းပြုလုပ်နိုင်သည်။\n• ဗားရှင်း 1.0.0 တွင် အဓိကသင်ခန်းစာအားလုံးကို အခမဲ့အသုံးပြုနိုင်သည်။",
+      "keywords": "japan life,JLPT,JFT,Tokutei,myanmar,japanese,SRS,flashcard,kanji,yen,weather,tokyo",
+      "releaseNotes": "JAPAN LIFE v1.0.0 စတင်ထုတ်ဝေမှု- ဘာသာစကား ၁၀ မျိုး၊ အော့ဖ်လိုင်းဂျပန်လမ်းညွှန်၊ JLPT/JFT/Tokutei လေ့ကျင့်ခန်းနှင့် SRS ကတ်များ။"
+    },
+    "pt-BR": {
+      "localeName": "Português (Brasil)",
+      "title": "JAPAN LIFE: Vida no Japão",
+      "shortDescription": "Guia offline do Japão, JLPT/JFT/SSW, flashcards SRS e utilitários.",
+      "fullDescription": "JAPAN LIFE é um guia offline-first em 10 idiomas para residentes, estudantes e trabalhadores no Japão.\n\nFERRAMENTAS ESSENCIAIS DO DIA A DIA\n• Calendário de separação de lixo, lembretes do Zairyu Card e checklists.\n• Frases de emergência (119 / 110 / #7119) com cartões bilíngues em japonês.\n• Previsão do tempo de 7 dias e conversor de iene (JPY) com cache offline.\n• Guias de prefeitura, My Number, impostos e bancos com links oficiais.\n\nESTUDO DE JAPONÊS & ACADEMY\n• Flashcards com repetição espaçada (SRS) para vocabulário e Kanji.\n• Simulados para JLPT N5–N2, JFT-Basic A2 e Tokutei Ginou / SSW.\n• Aulas em slides e guias de referência prontos para consulta offline.\n\nPRIVACIDADE & OFFLINE\n• Sem cadastro em nuvem, sem anúncios e sem rastreamento entre apps.\n• Todos os dados ficam no seu aparelho, com exportação JSON e exclusão total.\n• A versão 1.0.0 libera todo o conteúdo principal gratuitamente.",
+      "keywords": "vida no japão,japonês,JLPT,JFT,Tokutei,SRS,flashcards,kanji,lixo,iene,clima,tóquio",
+      "releaseNotes": "Lançamento do JAPAN LIFE v1.0.0 com 10 idiomas, guia offline do Japão, simulados JLPT/JFT/SSW e flashcards SRS."
+    }
+  }
+}

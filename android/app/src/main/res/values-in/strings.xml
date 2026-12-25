@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">JAPAN LIFE</string>
+    <string name="title_activity_main">JAPAN LIFE — Hidup di Jepang</string>
+    <string name="package_name" translatable="false">jp.japanlife.app</string>
+    <string name="custom_url_scheme" translatable="false">jp.japanlife.app</string>
+</resources>
