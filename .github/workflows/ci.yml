@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Syntax check (node --check)
+        run: npm run lint
+
+      - name: Run unit tests (node --test)
+        run: node --test
+
+      - name: Validate JSON, XML, and plist configs
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            for (const f of ['package.json', 'capacitor.config.json', 'manifest.webmanifest', 'store-metadata/locales.json', 'ios/App/App/Assets.xcassets/Contents.json', 'ios/App/App/Assets.xcassets/AppIcon.appiconset/Contents.json']) {
+              JSON.parse(fs.readFileSync(f, 'utf8'));
+              console.log('OK JSON:', f);
+            }
+          "
+          python3 -c "
+            import glob, plistlib, xml.etree.ElementTree as ET
+            for f in sorted(glob.glob('android/**/*.xml', recursive=True)):
+                ET.parse(f)
+                print('OK XML:', f)
+            for f in ['ios/App/App/Info.plist', 'ios/App/App/PrivacyInfo.xcprivacy']:
+                with open(f, 'rb') as fp:
+                    plistlib.load(fp)
+                print('OK PLIST:', f)
+          "
+
+      - name: Build mobile web bundle
+        run: node scripts/build-web.mjs --mobile
+
+      - name: Upload built web bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: japan-life-dist-mobile
+          path: dist/
+          retention-days: 7
