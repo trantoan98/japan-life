@@ -49,6 +49,7 @@ export default {
   'nav.paidExams': 'အဆင့်မြင့်စာမေးပွဲများ',
   'nav.pdfs': 'PDF လမ်းညွှန်များ',
   'nav.account': 'အကောင့်',
+  'nav.auth': 'အကောင့်ဝင်ရန် / မှတ်ပုံတင်ရန်',
   'nav.profile': 'ကိုယ်ရေးအချက်အလက်',
   'nav.myCourses': 'ကျွန်ုပ်၏သင်တန်းများ',
   'nav.history': 'လေ့လာမှုမှတ်တမ်း',

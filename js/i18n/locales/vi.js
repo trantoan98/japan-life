@@ -49,6 +49,7 @@ export default {
   'nav.paidExams': 'Đề thi có trả phí',
   'nav.pdfs': 'Tài liệu PDF',
   'nav.account': 'TÀI KHOẢN',
+  'nav.auth': 'Đăng nhập / Đăng ký',
   'nav.profile': 'Hồ sơ cá nhân',
   'nav.myCourses': 'Khóa học của tôi',
   'nav.history': 'Lịch sử học tập',

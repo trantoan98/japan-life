@@ -69,6 +69,7 @@ import {
   renderPDFs,
 } from './views/academy.js';
 import * as accountViews from './views/account.js';
+import { renderAuth } from './views/auth.js';
 import {
   renderAdminUsers,
   renderAdminCourses,
@@ -143,6 +144,7 @@ const NAV_TREE = [
     icon: '👤',
     labelKey: 'nav.account',
     items: [
+      { id: 'account-auth', labelKey: 'nav.auth', render: renderAuth },
       { id: 'account-profile', labelKey: 'nav.profile', render: (c, n, p) => accountViews.renderProfile(c, n, p) },
       { id: 'account-my-courses', labelKey: 'nav.myCourses', render: (c, n, p) => accountViews.renderMyCourses(c, n, p) },
       { id: 'account-history', labelKey: 'nav.history', render: (c, n, p) => accountViews.renderHistory(c, n, p) },

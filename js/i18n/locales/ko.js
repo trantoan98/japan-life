@@ -49,6 +49,7 @@ export default {
   'nav.paidExams': '유료 심화 모의고사',
   'nav.pdfs': 'PDF 자료',
   'nav.account': '계정',
+  'nav.auth': '로그인 / 회원가입',
   'nav.profile': '프로필',
   'nav.myCourses': '내 강좌',
   'nav.history': '학습 기록',

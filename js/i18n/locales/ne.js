@@ -49,6 +49,7 @@ export default {
   'nav.paidExams': 'प्रिमियम परीक्षाहरू',
   'nav.pdfs': 'PDF गाइडहरू',
   'nav.account': 'खाता',
+  'nav.auth': 'साइन इन / दर्ता',
   'nav.profile': 'प्रोफाइल',
   'nav.myCourses': 'मेरा कोर्सहरू',
   'nav.history': 'अध्ययन इतिहास',

@@ -49,6 +49,7 @@ export default {
   'nav.paidExams': 'Premium na Pagsusulit',
   'nav.pdfs': 'Mga Gabay na PDF',
   'nav.account': 'ACCOUNT',
+  'nav.auth': 'Mag-sign In / Mag-sign Up',
   'nav.profile': 'Profile',
   'nav.myCourses': 'Aking mga Kurso',
   'nav.history': 'Kasaysayan ng Pag-aaral',

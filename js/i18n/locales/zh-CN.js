@@ -49,6 +49,7 @@ export default {
   'nav.paidExams': '进阶付费真题',
   'nav.pdfs': 'PDF 资料',
   'nav.account': '我的账户',
+  'nav.auth': '登录 / 注册',
   'nav.profile': '个人资料',
   'nav.myCourses': '我的课程',
   'nav.history': '学习记录',

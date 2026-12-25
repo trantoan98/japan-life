@@ -49,6 +49,7 @@ export default {
   'nav.paidExams': '有料模試',
   'nav.pdfs': 'PDF資料',
   'nav.account': 'アカウント',
+  'nav.auth': 'ログイン・新規登録',
   'nav.profile': 'プロフィール',
   'nav.myCourses': '受講中の講座',
   'nav.history': '学習履歴',

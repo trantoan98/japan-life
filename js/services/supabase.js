@@ -97,6 +97,22 @@ export async function signInWithEmail(email, password) {
   return session;
 }
 
+export async function signUpWithEmail(email, password, fullName = '') {
+  const res = await sbFetch('/auth/v1/signup', {
+    method: 'POST',
+    body: {
+      email,
+      password,
+      data: { full_name: String(fullName || '').trim() },
+    },
+  });
+  // If Supabase email confirmation is disabled, a session token is returned immediately
+  if (res?.access_token) {
+    syncStorageSet(SESSION_KEY, JSON.stringify(res));
+  }
+  return res;
+}
+
 export async function pushUserProgress(stateSnapshot, session = getCloudSession()) {
   if (!session?.access_token || !session?.user?.id) {
     return { ok: false, reason: 'not_signed_in' };

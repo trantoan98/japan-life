@@ -49,6 +49,7 @@ export default {
   'nav.paidExams': 'Premium Exams',
   'nav.pdfs': 'PDF Guides',
   'nav.account': 'ACCOUNT',
+  'nav.auth': 'Sign In / Sign Up',
   'nav.profile': 'Profile',
   'nav.myCourses': 'My Courses',
   'nav.history': 'Study History',

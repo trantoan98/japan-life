@@ -49,6 +49,7 @@ export default {
   'nav.paidExams': 'Simulados Premium',
   'nav.pdfs': 'Guias em PDF',
   'nav.account': 'CONTA',
+  'nav.auth': 'Entrar / Cadastrar',
   'nav.profile': 'Perfil',
   'nav.myCourses': 'Meus cursos',
   'nav.history': 'Histórico de estudos',

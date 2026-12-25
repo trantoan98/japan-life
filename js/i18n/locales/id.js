@@ -49,6 +49,7 @@ export default {
   'nav.paidExams': 'Ujian Premium',
   'nav.pdfs': 'Panduan PDF',
   'nav.account': 'AKUN',
+  'nav.auth': 'Masuk / Daftar',
   'nav.profile': 'Profil',
   'nav.myCourses': 'Kursus Saya',
   'nav.history': 'Riwayat Belajar',
