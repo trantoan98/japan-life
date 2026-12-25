@@ -10,10 +10,17 @@ import {
   recordStudyActivity,
   exportDocument,
   sanitizeLocalAssetPath,
+  speakJP,
 } from '../store.js';
 import { setLeaveGuard } from '../shell.js';
 import { t, tData, getLocale } from '../i18n/index.js';
 import { getJSTTodayISO } from '../utils/date.js';
+import {
+  evaluateExamSections,
+  inferQuestionSection,
+  sanitizeVideoEmbedUrl,
+  downloadCertificatePng,
+} from '../utils/academy.js';
 import {
   getBillingMode,
   hasEntitlement,
@@ -167,30 +174,40 @@ export function renderVideos(container, _navigate, params = {}) {
     const done = s.completedVideos.includes(vid.id);
     const pct = Math.round(((slideIdx + 1) / slides.length) * 100);
     const slideLabel = t('academy.videos.slideLabel', { current: slideIdx + 1, total: slides.length });
+    const safeEmbed = sanitizeVideoEmbedUrl(vid.embedUrl);
+    const allNotes = (s.videoNotes && typeof s.videoNotes === 'object') ? s.videoNotes : {};
+    const vidNotes = Array.isArray(allNotes[vid.id]) ? allNotes[vid.id] : [];
+    const isEnVid = getLocale() !== 'vi';
 
     container.innerHTML = `
       ${header(t('nav.academy'), t('academy.videos.title'), t('academy.videos.subtitle'))}
       ${filterBarHtml}
       <div class="grid-sidebar-right">
         <div class="stack">
-          <div class="video-stage">
-            <div class="row-between text-xs" style="opacity:0.84">
-              <span>${escapeHtml(course ? tData(course, 'title') : 'Japan Academy')}</span>
-              <span class="mono">${escapeHtml(slideLabel)} · ${escapeHtml(vid.duration)}</span>
+          ${safeEmbed ? `
+            <div style="position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000">
+              <iframe src="${escapeHtml(safeEmbed)}" title="${escapeHtml(vidTitle)}" style="border:0;width:100%;height:100%" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
             </div>
-            <div class="video-stage-slide">
-              <div class="video-slide-jp">${escapeHtml(curSlide.jp || '')}</div>
-              <div class="video-slide-sub">${escapeHtml(slideSubtitle(curSlide))}</div>
-            </div>
-            <div class="video-controls">
-              <button type="button" class="btn btn-xs btn-primary" id="vid-play">${escapeHtml(playing ? `❚❚ ${t('academy.videos.pause')}` : `▶ ${t('academy.videos.play')}`)}</button>
-              <button type="button" class="btn btn-xs btn-ghost" style="color:#fff" id="vid-prev" aria-label="${escapeHtml(t('common.prev'))}">⟨</button>
-              <div class="video-scrubber" id="vid-scrub" role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="${slides.length}" aria-valuenow="${slideIdx + 1}" aria-label="${escapeHtml(slideLabel)}" style="height:8px">
-                <div class="video-scrubber-fill" style="width:${pct}%"></div>
+          ` : `
+            <div class="video-stage">
+              <div class="row-between text-xs" style="opacity:0.84">
+                <span>${escapeHtml(course ? tData(course, 'title') : 'Japan Academy')}</span>
+                <span class="mono">${escapeHtml(slideLabel)} · ${escapeHtml(vid.duration)}</span>
               </div>
-              <button type="button" class="btn btn-xs btn-ghost" style="color:#fff" id="vid-next" aria-label="${escapeHtml(t('common.next'))}">⟩</button>
+              <div class="video-stage-slide">
+                <div class="video-slide-jp">${escapeHtml(curSlide.jp || '')}</div>
+                <div class="video-slide-sub">${escapeHtml(slideSubtitle(curSlide))}</div>
+              </div>
+              <div class="video-controls">
+                <button type="button" class="btn btn-xs btn-primary" id="vid-play">${escapeHtml(playing ? `❚❚ ${t('academy.videos.pause')}` : `▶ ${t('academy.videos.play')}`)}</button>
+                <button type="button" class="btn btn-xs btn-ghost" style="color:#fff" id="vid-prev" aria-label="${escapeHtml(t('common.prev'))}">⟨</button>
+                <div class="video-scrubber" id="vid-scrub" role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="${slides.length}" aria-valuenow="${slideIdx + 1}" aria-label="${escapeHtml(slideLabel)}" style="height:8px">
+                  <div class="video-scrubber-fill" style="width:${pct}%"></div>
+                </div>
+                <button type="button" class="btn btn-xs btn-ghost" style="color:#fff" id="vid-next" aria-label="${escapeHtml(t('common.next'))}">⟩</button>
+              </div>
             </div>
-          </div>
+          `}
           <div class="card">
             <div class="row-between mb-2" style="flex-wrap:wrap;gap:10px">
               <div>
@@ -200,11 +217,32 @@ export function renderVideos(container, _navigate, params = {}) {
                   · ${escapeHtml(course?.instructor || 'Japan Academy')}
                 </div>
               </div>
-              <button type="button" class="btn btn-sm ${done ? 'btn-matcha' : 'btn-indigo'}" id="vid-complete">${escapeHtml(done ? `✓ ${t('academy.videos.completed')}` : t('academy.videos.markDone'))}</button>
+              <div class="row" style="gap:6px;flex-wrap:wrap">
+                <button type="button" class="btn btn-sm btn-secondary" id="vid-cert">🎓 ${isEnVid ? 'Certificate PNG' : 'Chứng chỉ PNG'}</button>
+                <button type="button" class="btn btn-sm ${done ? 'btn-matcha' : 'btn-indigo'}" id="vid-complete">${escapeHtml(done ? `✓ ${t('academy.videos.completed')}` : t('academy.videos.markDone'))}</button>
+              </div>
             </div>
             <hr class="divider" style="margin:12px 0"/>
             <div class="text-xs fw-700 text-muted mb-1">${escapeHtml(t('academy.videos.contentTitle'))}</div>
             <p class="text-sm" style="margin:0;color:var(--ink-secondary)">${escapeHtml(vidTranscript)}</p>
+          </div>
+          <div class="card stack" style="gap:10px">
+            <h3 style="margin:0;font-size:15px">📝 ${isEnVid ? 'Timestamp Notes' : 'Ghi chú theo mốc thời gian'} (${vidNotes.length})</h3>
+            <form id="vid-note-form" class="row" style="gap:8px;flex-wrap:wrap">
+              <input id="vid-note-ts" class="input mono" placeholder="01:25" style="width:90px" maxlength="8" aria-label="Timestamp" />
+              <input id="vid-note-text" class="input" placeholder="${isEnVid ? 'Write a quick note…' : 'Nhập ghi chú bài học…'}" style="flex:1;min-width:180px" required />
+              <button type="submit" class="btn btn-primary btn-sm">＋ ${isEnVid ? 'Add' : 'Lưu'}</button>
+            </form>
+            ${vidNotes.length ? `
+              <div class="stack" style="gap:6px">
+                ${vidNotes.map((n, ni) => `
+                  <div class="row-between" style="padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg)">
+                    <div class="text-sm"><span class="tag tag-indigo mono" style="margin-right:6px">${escapeHtml(n.ts || '00:00')}</span>${escapeHtml(n.text)}</div>
+                    <button type="button" class="btn btn-xs btn-ghost" style="color:var(--danger)" data-del-note="${ni}">✕</button>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `<div class="text-xs text-muted">${isEnVid ? 'No notes yet for this lesson.' : 'Chưa có ghi chú nào cho bài học này.'}</div>`}
           </div>
         </div>
         <aside class="card card-compact stack" style="gap:8px">
@@ -224,6 +262,38 @@ export function renderVideos(container, _navigate, params = {}) {
         </aside>
       </div>
     `;
+
+    container.querySelector('#vid-cert')?.addEventListener('click', () => {
+      const st = getState();
+      const studentName = st.profile?.name || 'Học viên JAPAN LIFE';
+      const courseTitle = course ? tData(course, 'title') : vidTitle;
+      downloadCertificatePng({ studentName, courseTitle, dateISO: getJSTTodayISO() });
+      toast(isEnVid ? 'Downloaded completion certificate PNG!' : 'Đã tải chứng chỉ hoàn thành (PNG)!', 'success');
+    });
+
+    container.querySelector('#vid-note-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ts = String(container.querySelector('#vid-note-ts')?.value || '').trim() || `${String(slideIdx).padStart(2, '0')}:00`;
+      const text = String(container.querySelector('#vid-note-text')?.value || '').trim();
+      if (!text) return;
+      updateState((st) => {
+        if (!st.videoNotes || typeof st.videoNotes !== 'object') st.videoNotes = {};
+        if (!Array.isArray(st.videoNotes[vid.id])) st.videoNotes[vid.id] = [];
+        st.videoNotes[vid.id].unshift({ ts, text });
+      });
+      toast(isEnVid ? 'Saved note!' : 'Đã lưu ghi chú!', 'success');
+      draw();
+    });
+
+    container.querySelectorAll('[data-del-note]').forEach((b) => b.addEventListener('click', () => {
+      const ni = Number(b.dataset.delNote);
+      updateState((st) => {
+        if (Array.isArray(st.videoNotes?.[vid.id])) {
+          st.videoNotes[vid.id].splice(ni, 1);
+        }
+      });
+      draw();
+    }));
 
     container.querySelectorAll('[data-vcourse]').forEach((b) => b.addEventListener('click', () => {
       stopPlay();
@@ -455,6 +525,7 @@ function renderExamHub(container, navigate, { type, eyebrowKey, titleKey, subtit
   let qIdx = 0;
   let answers = {};
   let flagged = new Set();
+  let playedAudio = new Set();
   let submitted = false;
   let secsLeft = 0;
   let timer = null;
@@ -488,6 +559,7 @@ function renderExamHub(container, navigate, { type, eyebrowKey, titleKey, subtit
     qIdx = 0;
     answers = {};
     flagged = new Set();
+    playedAudio = new Set();
     submitted = false;
     secsLeft = (ex.durationMin || 15) * 60;
     setLeaveGuard(() => window.confirm(t('academy.exams.leaveConfirm')));
@@ -524,13 +596,8 @@ function renderExamHub(container, navigate, { type, eyebrowKey, titleKey, subtit
     }
 
     submitted = true;
-    let score = 0;
-    qs.forEach((q, i) => {
-      if (answers[i] === q.ans) score += 1;
-    });
-    const pct = Math.round((score / total) * 100);
-    const scaled = activeExam.type === 'JFT-Basic' ? Math.round(pct * 2.5) : undefined;
-    const passed = activeExam.type === 'JFT-Basic' ? scaled >= 200 : pct >= 60;
+    const evalRes = evaluateExamSections(qs, answers, activeExam.type);
+    const { score, pct, scaled, passed } = evalRes;
     const usedSec = Math.max(0, (activeExam.durationMin || 15) * 60 - secsLeft);
     const exTitle = tData(activeExam, 'title');
 
@@ -544,8 +611,10 @@ function renderExamHub(container, navigate, { type, eyebrowKey, titleKey, subtit
         score,
         total,
         pct,
-        scaled,
+        scaled: scaled !== null ? scaled : undefined,
         passed,
+        failedSection: evalRes.failedSection,
+        sections: evalRes.sections,
         timeSec: usedSec,
       });
       recordStudyActivity(
@@ -589,10 +658,9 @@ function renderExamHub(container, navigate, { type, eyebrowKey, titleKey, subtit
       const curOpts = tArray(cur, 'options');
 
       if (submitted) {
-        const score = qs.reduce((acc, q, i) => acc + (answers[i] === q.ans ? 1 : 0), 0);
-        const pct = qs.length > 0 ? Math.round((score / qs.length) * 100) : 0;
-        const scaled = activeExam.type === 'JFT-Basic' ? Math.round(pct * 2.5) : null;
-        const passed = scaled !== null ? scaled >= 200 : pct >= 60;
+        const evalRes = evaluateExamSections(qs, answers, activeExam.type);
+        const { score, pct, scaled, passed, failedSection, sections } = evalRes;
+        const isEnEx = getLocale() !== 'vi';
 
         container.innerHTML = `
           ${header(
@@ -608,6 +676,19 @@ function renderExamHub(container, navigate, { type, eyebrowKey, titleKey, subtit
             <span class="tag ${passed ? 'tag-matcha' : 'tag-danger'}" style="font-size:13px;padding:5px 14px">${escapeHtml(passed ? t('academy.exams.passedBadge') : t('academy.exams.retryBadge'))}</span>
             <div style="font-size:44px;font-weight:800;margin:10px 0 4px" class="mono">${scaled !== null ? `${scaled}/250` : `${score}/${qs.length}`}</div>
             <div class="text-sm text-muted">${escapeHtml(t('academy.exams.accuracy'))}: <strong>${pct}%</strong></div>
+            ${failedSection ? `<div class="text-xs fw-700 mt-2" style="color:var(--danger)">⚠️ ${isEnEx ? 'Failed sectional minimum (基準点 ≥ 33%) in one or more sections.' : 'Bị điểm liệt (基準点 < 33%) ở ít nhất 1 phần thi — chưa đạt chuẩn JLPT.'}</div>` : ''}
+            <div class="grid-3 mt-3" style="gap:10px;text-align:left">
+              ${sections.filter((sec) => sec.total > 0).map((sec) => `
+                <div style="padding:10px 12px;border-radius:10px;border:1px solid ${sec.passed ? 'var(--matcha)' : 'var(--danger)'};background:var(--bg)">
+                  <div class="row-between text-xs fw-700 mb-1">
+                    <span>${escapeHtml(isEnEx ? sec.labelEn : sec.labelVi)}</span>
+                    <span class="mono" style="color:${sec.passed ? 'var(--matcha)' : 'var(--danger)'}">${sec.pct}%</span>
+                  </div>
+                  <div class="progress-bar" style="height:6px"><span style="width:${sec.pct}%;background:${sec.passed ? 'var(--matcha)' : 'var(--danger)'}"></span></div>
+                  <div class="text-xs text-muted mt-1 mono">${sec.score}/${sec.total} · ${sec.passed ? (isEnEx ? 'Pass' : 'Đạt 基準点') : (isEnEx ? 'Below min' : 'Điểm liệt (<33%)')}</div>
+                </div>
+              `).join('')}
+            </div>
           </div>
           <div class="stack">
             ${qs.map((q, i) => {
@@ -640,6 +721,15 @@ function renderExamHub(container, navigate, { type, eyebrowKey, titleKey, subtit
         return;
       }
 
+      const curSec = inferQuestionSection(cur, qIdx, qs.length);
+      const isEnLive = getLocale() !== 'vi';
+      const secBadgeLabel = curSec === 'vocab'
+        ? (isEnLive ? 'Vocabulary & Kanji' : 'Từ vựng – Chữ Hán')
+        : curSec === 'grammar_reading'
+          ? (isEnLive ? 'Grammar & Reading' : 'Ngữ pháp – Đọc hiểu')
+          : (isEnLive ? 'Listening (1 play only)' : 'Nghe hiểu (chỉ nghe 1 lần)');
+      const alreadyPlayed = playedAudio.has(qIdx);
+
       container.innerHTML = `
         <div class="row-between mb-3" style="flex-wrap:wrap;gap:12px">
           <div>
@@ -653,10 +743,23 @@ function renderExamHub(container, navigate, { type, eyebrowKey, titleKey, subtit
         </div>
         <div class="grid-sidebar-right">
           <section class="card stack">
-            <div class="row-between">
-              <span class="tag tag-indigo mono">${escapeHtml(t('academy.exams.questionNum', { current: qIdx + 1, total: qs.length }))}</span>
+            <div class="row-between" style="flex-wrap:wrap;gap:8px">
+              <div class="row" style="gap:6px;flex-wrap:wrap">
+                <span class="tag tag-indigo mono">${escapeHtml(t('academy.exams.questionNum', { current: qIdx + 1, total: qs.length }))}</span>
+                <span class="tag ${curSec === 'listening' ? 'tag-amber' : 'tag-matcha'}">${escapeHtml(secBadgeLabel)}</span>
+              </div>
               <button type="button" class="btn btn-xs ${flagged.has(qIdx) ? 'btn-primary' : 'btn-secondary'}" id="ex-flag">${escapeHtml(flagged.has(qIdx) ? `⚑ ${t('academy.exams.flaggedBtn')}` : `⚐ ${t('academy.exams.flagBtn')}`)}</button>
             </div>
+            ${curSec === 'listening' ? `
+              <div class="row" style="padding:10px 12px;border-radius:10px;background:var(--surface-warm);border:1px solid var(--border);gap:10px;align-items:center">
+                <button type="button" class="btn btn-sm ${alreadyPlayed ? 'btn-secondary' : 'btn-primary'}" id="ex-play-once" ${alreadyPlayed ? 'disabled' : ''}>
+                  ${alreadyPlayed
+                    ? (isEnLive ? '✓ Played (1/1)' : '✓ Đã phát (1/1)')
+                    : (isEnLive ? '▶ Play Audio (1 time)' : '▶ Nghe câu hỏi (chỉ 1 lần)')}
+                </button>
+                <span class="text-xs text-muted">${isEnLive ? 'JLPT Choukai rule: audio plays once only.' : 'Quy chế Choukai JLPT: chỉ phát âm thanh 1 lần duy nhất.'}</span>
+              </div>
+            ` : ''}
             <div class="jp fw-600" style="font-size:18px;line-height:1.6">${escapeHtml(tData(cur, 'q'))}</div>
             <div class="stack" style="gap:9px">
               ${curOpts.map((opt, oi) => `
@@ -688,6 +791,18 @@ function renderExamHub(container, navigate, { type, eyebrowKey, titleKey, subtit
           </aside>
         </div>
       `;
+
+      container.querySelector('#ex-play-once')?.addEventListener('click', () => {
+        if (playedAudio.has(qIdx)) return;
+        playedAudio.add(qIdx);
+        if (cur.audioUrl && typeof Audio === 'function') {
+          const a = new Audio(cur.audioUrl);
+          a.play().catch(() => speakJP(cur.audioScript || tData(cur, 'q'), 0.9));
+        } else {
+          speakJP(cur.audioScript || tData(cur, 'q'), 0.9);
+        }
+        draw();
+      });
 
       container.querySelector('#ex-quit')?.addEventListener('click', () => {
         if (!window.confirm(t('academy.exams.leaveConfirm'))) return;

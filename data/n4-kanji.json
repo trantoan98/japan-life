@@ -1,0 +1,58 @@
+[
+  {
+    "char": "予",
+    "hanviet": "DỰ",
+    "meaning": "Trước / Dự định",
+    "meaningEn": "Beforehand",
+    "level": "N4",
+    "on": "ヨ",
+    "kun": "あらかじ.め",
+    "strokes": 4,
+    "words": [
+      "予約 (よやく) đặt trước",
+      "予定 (よてい) dự định"
+    ]
+  },
+  {
+    "char": "準",
+    "hanviet": "CHUẨN",
+    "meaning": "Chuẩn bị / Tiêu chuẩn",
+    "meaningEn": "Standard",
+    "level": "N4",
+    "on": "ジュン",
+    "kun": "—",
+    "strokes": 13,
+    "words": [
+      "準備 (じゅんび) chuẩn bị",
+      "基準 (きじゅん) tiêu chuẩn"
+    ]
+  },
+  {
+    "char": "説",
+    "hanviet": "THUYẾT",
+    "meaning": "Giải thích",
+    "meaningEn": "Explain",
+    "level": "N4",
+    "on": "セツ",
+    "kun": "と.く",
+    "strokes": 14,
+    "words": [
+      "説明 (せつめい) giải thích",
+      "小説 (しょうせつ) tiểu thuyết"
+    ]
+  },
+  {
+    "char": "経",
+    "hanviet": "KINH",
+    "meaning": "Trải qua / Kinh tế",
+    "meaningEn": "Pass through",
+    "level": "N4",
+    "on": "ケイ",
+    "kun": "へ.る",
+    "strokes": 11,
+    "words": [
+      "経験 (けいけん) kinh nghiệm",
+      "経済 (けいざい) kinh tế"
+    ]
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "v-n3-1",
+    "word": "手続き",
+    "reading": "てつづき",
+    "meaning": "Thủ tục",
+    "meaningEn": "Procedure / Formalities",
+    "level": "N3",
+    "pos": "noun",
+    "example": "市役所で引っ越しの手続きをします。",
+    "exampleVi": "Tôi làm thủ tục chuyển nhà ở tòa thị chính."
+  },
+  {
+    "id": "v-n3-2",
+    "word": "提出",
+    "reading": "ていしゅつ",
+    "meaning": "Nộp (giấy tờ)",
+    "meaningEn": "Submission",
+    "level": "N3",
+    "pos": "noun/suru",
+    "example": "金曜日までに書類を提出してください。",
+    "exampleVi": "Hãy nộp giấy tờ trước thứ Sáu."
+  },
+  {
+    "id": "v-n3-3",
+    "word": "確認",
+    "reading": "かくにん",
+    "meaning": "Xác nhận",
+    "meaningEn": "Confirmation",
+    "level": "N3",
+    "pos": "noun/suru",
+    "example": "メールの内容を確認しました。",
+    "exampleVi": "Tôi đã xác nhận nội dung email."
+  },
+  {
+    "id": "v-n3-4",
+    "word": "契約",
+    "reading": "けいやく",
+    "meaning": "Hợp đồng",
+    "meaningEn": "Contract",
+    "level": "N3",
+    "pos": "noun/suru",
+    "example": "アパートの契約を更新します。",
+    "exampleVi": "Tôi gia hạn hợp đồng căn hộ."
+  },
+  {
+    "id": "v-n3-5",
+    "word": "遅延",
+    "reading": "ちえん",
+    "meaning": "Chậm trễ (tàu xe)",
+    "meaningEn": "Delay",
+    "level": "N3",
+    "pos": "noun/suru",
+    "example": "人身事故で電車が遅延しています。",
+    "exampleVi": "Tàu đang bị trễ do sự cố."
+  },
+  {
+    "id": "v-n3-6",
+    "word": "残業",
+    "reading": "ざんぎょう",
+    "meaning": "Làm thêm giờ (tăng ca)",
+    "meaningEn": "Overtime work",
+    "level": "N3",
+    "pos": "noun/suru",
+    "example": "今週は残業が多いです。",
+    "exampleVi": "Tuần này tăng ca nhiều."
+  },
+  {
+    "id": "v-n3-7",
+    "word": "避難",
+    "reading": "ひなん",
+    "meaning": "Sơ tán / Lánh nạn",
+    "meaningEn": "Evacuation",
+    "level": "N3",
+    "pos": "noun/suru",
+    "example": "安全な場所へ避難してください。",
+    "exampleVi": "Hãy sơ tán đến nơi an toàn."
+  },
+  {
+    "id": "v-n3-8",
+    "word": "割引",
+    "reading": "わりびき",
+    "meaning": "Giảm giá",
+    "meaningEn": "Discount",
+    "level": "N3",
+    "pos": "noun/suru",
+    "example": "学生割引が使えますか。",
+    "exampleVi": "Có dùng được giảm giá học sinh không?"
+  }
+]

@@ -266,7 +266,7 @@ function main() {
   fs.rmSync(DIST, { recursive: true, force: true });
   fs.mkdirSync(DIST, { recursive: true });
 
-  for (const item of ['index.html', 'css', 'js', 'assets', 'manifest.webmanifest', 'sw.js']) {
+  for (const item of ['index.html', 'css', 'js', 'data', 'assets', 'manifest.webmanifest', 'sw.js']) {
     copyEntry(item);
   }
 

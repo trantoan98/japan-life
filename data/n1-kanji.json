@@ -1,0 +1,43 @@
+[
+  {
+    "char": "円",
+    "hanviet": "VIÊN",
+    "meaning": "Tròn / Yên / Trôi chảy",
+    "meaningEn": "Circle / Yen",
+    "level": "N1",
+    "on": "エン",
+    "kun": "まる.い",
+    "strokes": 4,
+    "words": [
+      "円滑 (えんかつ) suôn sẻ",
+      "円満 (えんまん) viên mãn"
+    ]
+  },
+  {
+    "char": "迅",
+    "hanviet": "TẤN",
+    "meaning": "Nhanh chóng",
+    "meaningEn": "Swift",
+    "level": "N1",
+    "on": "ジン",
+    "kun": "—",
+    "strokes": 6,
+    "words": [
+      "迅速 (じんそく) nhanh chóng"
+    ]
+  },
+  {
+    "char": "網",
+    "hanviet": "VÕNG",
+    "meaning": "Lưới / Bao quát",
+    "meaningEn": "Net",
+    "level": "N1",
+    "on": "モウ",
+    "kun": "あみ",
+    "strokes": 14,
+    "words": [
+      "網羅 (もうら) bao quát",
+      "鉄道網 (てつどうもう)"
+    ]
+  }
+]

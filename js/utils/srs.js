@@ -118,3 +118,140 @@ export function getDueCards(cards, todayISO = getJSTTodayISO()) {
   if (!Array.isArray(cards)) return [];
   return cards.filter((card) => isCardDue(card, todayISO));
 }
+
+/**
+ * Computes deck retention & study health metrics for the Flashcard header.
+ */
+export function calcRetentionStats(cards, todayISO = getJSTTodayISO()) {
+  const list = Array.isArray(cards) ? cards : [];
+  const total = list.length;
+  if (total === 0) {
+    return { total: 0, due: 0, reviewed: 0, mastered: 0, avgEase: DEFAULT_ASE_SAFE(), retentionPct: 0 };
+  }
+
+  let due = 0;
+  let reviewed = 0;
+  let mastered = 0;
+  let retained = 0;
+  let easeSum = 0;
+
+  for (const c of list) {
+    if (isCardDue(c, todayISO)) due += 1;
+    const reps = Math.max(0, Math.floor(Number(c?.reps) || 0));
+    const interval = Math.max(0, Number(c?.intervalDays) || 0);
+    const ef = Number.isFinite(Number(c?.easeFactor)) ? Math.max(MIN_EASE_FACTOR, Number(c.easeFactor)) : DEFAULT_ASE_SAFE();
+    easeSum += ef;
+    if (c?.lastReview || reps > 0) {
+      reviewed += 1;
+      if (reps > 0) retained += 1;
+    }
+    if (interval >= 14 || (Number(c?.box) || 1) >= 4) {
+      mastered += 1;
+    }
+  }
+
+  return {
+    total,
+    due,
+    reviewed,
+    mastered,
+    avgEase: round2(easeSum / total),
+    retentionPct: reviewed > 0 ? Math.round((retained / reviewed) * 100) : 0,
+  };
+}
+
+function DEFAULT_ASE_SAFE() {
+  return DEFAULT_EASE_FACTOR;
+}
+
+function splitCsvLine(line, delimiter) {
+  const out = [];
+  let cur = '';
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i += 1) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        cur += '"';
+        i += 1;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === delimiter && !inQuotes) {
+      out.push(cur);
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  out.push(cur);
+  return out.map((s) => s.trim());
+}
+
+function stripBasicHtml(val) {
+  return String(val ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * Parses an Anki-exported TSV/CSV file into normalized flashcard drafts.
+ * Supports: front, reading, meaning, example (or front, meaning).
+ */
+export function parseAnkiCsv(text) {
+  const lines = String(text ?? '')
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith('#'));
+
+  if (lines.length === 0) return [];
+  const sample = lines[0];
+  const delimiter = sample.includes('\t') ? '\t' : ',';
+  const cards = [];
+
+  for (let i = 0; i < lines.length; i += 1) {
+    const cols = splitCsvLine(lines[i], delimiter).map(stripBasicHtml);
+    if (i === 0 && /^(front|word|term|expression|mặt trước)$/i.test(cols[0])) {
+      continue; // skip header row
+    }
+    const front = cols[0] || '';
+    if (!front) continue;
+
+    let reading = '';
+    let meaning = '';
+    let example = '';
+    if (cols.length === 2) {
+      meaning = cols[1];
+    } else {
+      reading = cols[1] || '';
+      meaning = cols[2] || '';
+      example = cols[3] || '';
+    }
+    if (!meaning) continue;
+    cards.push({ front, reading, meaning, example });
+  }
+  return cards;
+}
+
+function escapeCsvCell(val) {
+  const s = String(val ?? '');
+  if (/[",\r\n\t]/.test(s)) {
+    return `"${s.replace(/"/g, '""')}"`;
+  }
+  return s;
+}
+
+/**
+ * Exports flashcards to an Anki-compatible UTF-8 CSV string.
+ */
+export function exportAnkiCsv(cards) {
+  const list = Array.isArray(cards) ? cards : [];
+  const rows = [
+    ['front', 'reading', 'meaning', 'example'].join(','),
+    ...list.map((c) => [
+      escapeCsvCell(c.front),
+      escapeCsvCell(c.reading),
+      escapeCsvCell(c.meaning || c.meaningEn || ''),
+      escapeCsvCell(c.example),
+    ].join(',')),
+  ];
+  return `${rows.join('\n')}\n`;
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "char": "電",
+    "hanviet": "ĐIỆN",
+    "meaning": "Điện",
+    "meaningEn": "Electricity",
+    "level": "N5",
+    "on": "デン",
+    "kun": "—",
+    "strokes": 13,
+    "words": [
+      "電車 (でんしゃ) tàu điện",
+      "電話 (でんわ) điện thoại"
+    ]
+  },
+  {
+    "char": "駅",
+    "hanviet": "DỊCH",
+    "meaning": "Nhà ga",
+    "meaningEn": "Station",
+    "level": "N5",
+    "on": "エキ",
+    "kun": "—",
+    "strokes": 14,
+    "words": [
+      "駅前 (えきまえ) trước ga",
+      "東京駅 (とうきょうえき)"
+    ]
+  },
+  {
+    "char": "病",
+    "hanviet": "BỆNH",
+    "meaning": "Bệnh",
+    "meaningEn": "Illness",
+    "level": "N5",
+    "on": "ビョウ",
+    "kun": "や.む",
+    "strokes": 10,
+    "words": [
+      "病院 (びょういん) bệnh viện",
+      "病気 (びょうき) ốm"
+    ]
+  },
+  {
+    "char": "薬",
+    "hanviet": "DƯỢC",
+    "meaning": "Thuốc",
+    "meaningEn": "Medicine",
+    "level": "N5",
+    "on": "ヤク",
+    "kun": "くすり",
+    "strokes": 16,
+    "words": [
+      "薬局 (やっきょく) hiệu thuốc",
+      "目薬 (めぐすり) thuốc nhỏ mắt"
+    ]
+  },
+  {
+    "char": "買",
+    "hanviet": "MÃI",
+    "meaning": "Mua",
+    "meaningEn": "Buy",
+    "level": "N5",
+    "on": "バイ",
+    "kun": "か.う",
+    "strokes": 12,
+    "words": [
+      "買い物 (かいもの) mua sắm",
+      "売買 (ばいばい) mua bán"
+    ]
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "v-n2-1",
+    "word": "在留資格",
+    "reading": "ざいりゅうしかく",
+    "meaning": "Tư cách lưu trú",
+    "meaningEn": "Status of residence",
+    "level": "N2",
+    "pos": "noun",
+    "example": "在留資格の更新手続きを行います。",
+    "exampleVi": "Tôi tiến hành gia hạn tư cách lưu trú."
+  },
+  {
+    "id": "v-n2-2",
+    "word": "住民税",
+    "reading": "じゅうみんぜい",
+    "meaning": "Thuế thị dân",
+    "meaningEn": "Resident tax",
+    "level": "N2",
+    "pos": "noun",
+    "example": "住民税は前年の所得で決まります。",
+    "exampleVi": "Thuế thị dân được tính theo thu nhập năm trước."
+  },
+  {
+    "id": "v-n2-3",
+    "word": "把握",
+    "reading": "はあく",
+    "meaning": "Nắm bắt",
+    "meaningEn": "Grasp / Comprehension",
+    "level": "N2",
+    "pos": "noun/suru",
+    "example": "現在の状況を正確に把握しています。",
+    "exampleVi": "Tôi nắm rõ tình hình hiện tại."
+  },
+  {
+    "id": "v-n2-4",
+    "word": "配慮",
+    "reading": "はいりょ",
+    "meaning": "Quan tâm / Cân nhắc",
+    "meaningEn": "Consideration",
+    "level": "N2",
+    "pos": "noun/suru",
+    "example": "周囲への配慮が大切です。",
+    "exampleVi": "Sự tinh tế với xung quanh rất quan trọng."
+  },
+  {
+    "id": "v-n2-5",
+    "word": "対応",
+    "reading": "たいおう",
+    "meaning": "Xử lý / Ứng phó",
+    "meaningEn": "Response / Handling",
+    "level": "N2",
+    "pos": "noun/suru",
+    "example": "迅速にご対応いただきありがとうございます。",
+    "exampleVi": "Cảm ơn vì đã xử lý nhanh chóng."
+  },
+  {
+    "id": "v-n2-6",
+    "word": "実施",
+    "reading": "じっし",
+    "meaning": "Thực hiện / Triển khai",
+    "meaningEn": "Implementation",
+    "level": "N2",
+    "pos": "noun/suru",
+    "example": "来月より新制度を実施します。",
+    "exampleVi": "Chế độ mới sẽ được áp dụng từ tháng sau."
+  }
+]

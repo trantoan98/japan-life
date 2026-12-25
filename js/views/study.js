@@ -9,7 +9,15 @@ import {
 } from '../store.js';
 import { t, tData, getLocale } from '../i18n/index.js';
 import { getJSTTodayISO } from '../utils/date.js';
-import { reviewCard, previewIntervals, getDueCards } from '../utils/srs.js';
+import {
+  reviewCard,
+  previewIntervals,
+  getDueCards,
+  calcRetentionStats,
+  parseAnkiCsv,
+  exportAnkiCsv,
+} from '../utils/srs.js';
+import { loadStudyDataset, fetchKanjiVgSvg } from '../services/studyLoader.js';
 import { hapticImpact } from '../services/native.js';
 import {
   KANA_ROWS,
@@ -253,13 +261,44 @@ export function renderKana(container) {
 export function renderVocab(container) {
   let level = 'ALL';
   let q = '';
+  let extraVocab = [];
+  const loadedLevels = new Set();
   const levels = ['ALL', 'N5', 'N4', 'N3', 'N2', 'N1'];
+
+  function getAllVocab() {
+    const seen = new Set(VOCAB_LIST.map((v) => `${v.word}_${v.level}`));
+    const merged = [...VOCAB_LIST];
+    for (const v of extraVocab) {
+      const k = `${v.word}_${v.level}`;
+      if (!seen.has(k)) {
+        seen.add(k);
+        merged.push(v);
+      }
+    }
+    return merged;
+  }
+
+  async function ensureLevelLoaded(lv) {
+    const target = lv === 'ALL' ? ['n5', 'n4', 'n3', 'n2', 'n1'] : [String(lv).toLowerCase()];
+    let added = 0;
+    for (const l of target) {
+      if (loadedLevels.has(l)) continue;
+      loadedLevels.add(l);
+      const rows = await loadStudyDataset(l, 'vocab');
+      if (rows.length > 0) {
+        extraVocab = extraVocab.concat(rows);
+        added += rows.length;
+      }
+    }
+    if (added > 0) renderRows();
+  }
 
   container.innerHTML = `
     ${header(
       t('nav.study'),
       t('study.vocab.title'),
-      t('study.vocab.subtitle')
+      t('study.vocab.subtitle'),
+      `<button type="button" class="btn btn-secondary btn-sm" id="v-load-all">📦 ${getLocale() !== 'vi' ? 'Load N5–N1 JSON' : 'Tải kho N5–N1 (JSON)'}</button>`
     )}
     <div class="toolbar">
       <div class="search-box">
@@ -288,6 +327,14 @@ export function renderVocab(container) {
     </div>
   `;
 
+  container.querySelector('#v-load-all')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    await ensureLevelLoaded('ALL');
+    btn.textContent = `✓ ${getAllVocab().length} ${getLocale() !== 'vi' ? 'words' : 'từ'}`;
+    toast(getLocale() !== 'vi' ? 'Loaded N5–N1 JSON packs!' : 'Đã tải kho từ vựng N5–N1 (JSON)!', 'success');
+  });
+
   const searchInput = container.querySelector('#v-search');
   const tbody = container.querySelector('#v-tbody');
   const subEl = container.querySelector('.page-subtitle');
@@ -300,13 +347,14 @@ export function renderVocab(container) {
 
   function renderRows() {
     const s = getState();
-    const learnedCount = `${s.learnedVocab.length}/${VOCAB_LIST.length}`;
+    const allVocab = getAllVocab();
+    const learnedCount = `${s.learnedVocab.length}/${allVocab.length}`;
     if (learnedSub) {
       learnedSub.textContent = `${t('study.vocab.learnedCount', { count: learnedCount })} ·`;
     }
 
     const query = q.trim().toLowerCase();
-    const list = VOCAB_LIST.filter((v) => {
+    const list = allVocab.filter((v) => {
       if (level !== 'ALL' && v.level !== level) return false;
       if (query) {
         const hay = [
@@ -670,10 +718,13 @@ export function renderKanji(container) {
               </svg>
               <canvas id="kanji-pad" width="240" height="240" style="touch-action:none" aria-label="${escapeHtml(`${t('study.kanji.title')}: ${sel.char}`)}"></canvas>
             </div>
-            <div class="row">
+            <div class="row" style="flex-wrap:wrap;justify-content:center;gap:6px">
+              <button type="button" class="btn btn-xs btn-primary" id="kj-animate">▶ ${getLocale() !== 'vi' ? 'Stroke Order' : 'Thứ tự nét'}</button>
               <button type="button" class="btn btn-xs btn-secondary" id="kj-ghost">${escapeHtml(showGhost ? t('study.kanji.hideGhost') : t('study.kanji.showGhost'))}</button>
               <button type="button" class="btn btn-xs btn-secondary" id="kj-clear">${escapeHtml(t('study.kanji.clearPad'))}</button>
             </div>
+            <div id="kj-svg-host" class="hidden" style="width:240px;height:240px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px;display:grid;place-items:center"></div>
+            <div id="kj-svg-status" class="text-xs text-muted"></div>
           </div>
           <div>
             <div class="text-xs fw-700 text-muted mb-1">${escapeHtml(t('study.kanji.compounds'))}</div>
@@ -702,6 +753,51 @@ export function renderKanji(container) {
       const ghostEl = container.querySelector('#kj-ghost-text');
       if (ghostEl) ghostEl.style.display = showGhost ? '' : 'none';
       e.currentTarget.textContent = showGhost ? t('study.kanji.hideGhost') : t('study.kanji.showGhost');
+    });
+    container.querySelector('#kj-animate')?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      const host = container.querySelector('#kj-svg-host');
+      const status = container.querySelector('#kj-svg-status');
+      if (!host) return;
+      const isEn = getLocale() !== 'vi';
+      btn.disabled = true;
+      if (status) status.textContent = isEn ? 'Loading KanjiVG stroke order…' : 'Đang tải thứ tự nét KanjiVG…';
+      const svgText = await fetchKanjiVgSvg(sel.char);
+      btn.disabled = false;
+      if (!svgText) {
+        host.classList.add('hidden');
+        if (status) status.textContent = isEn ? 'Offline — stroke order SVG unavailable' : 'Không tải được KanjiVG (cần kết nối mạng)';
+        return;
+      }
+      const parser = typeof DOMParser !== 'undefined' ? new DOMParser() : null;
+      const doc = parser ? parser.parseFromString(svgText, 'image/svg+xml') : null;
+      const svgEl = doc?.querySelector('svg');
+      if (!svgEl) return;
+      svgEl.setAttribute('width', '210');
+      svgEl.setAttribute('height', '210');
+      host.innerHTML = '';
+      host.appendChild(svgEl);
+      host.classList.remove('hidden');
+
+      const paths = [...svgEl.querySelectorAll('path[d]')];
+      paths.forEach((p) => {
+        p.style.fill = 'none';
+        p.style.stroke = '#C43A2B';
+        p.style.strokeWidth = '3.5';
+        p.style.strokeLinecap = 'round';
+        const len = typeof p.getTotalLength === 'function' ? p.getTotalLength() : 120;
+        p.style.strokeDasharray = String(len);
+        p.style.strokeDashoffset = String(len);
+        p.style.transition = 'none';
+      });
+      if (status) status.textContent = `${isEn ? 'Strokes' : 'Số nét'}: ${paths.length} (KanjiVG)`;
+      paths.forEach((p, idx) => {
+        setTimeout(() => {
+          if (disposed) return;
+          p.style.transition = 'stroke-dashoffset 0.42s ease-out';
+          p.style.strokeDashoffset = '0';
+        }, idx * 450 + 60);
+      });
     });
 
     bindCanvasPad();
@@ -751,8 +847,14 @@ export function renderListening(container) {
             </select>
           </div>
           <h2 style="margin:0;font-size:20px">${escapeHtml(exTitle)}</h2>
-          <div class="row-wrap" style="padding:16px;border-radius:10px;background:var(--surface-warm);border:1px solid var(--border)">
-            <button type="button" class="btn btn-primary" id="ls-play">▶ ${escapeHtml(t('study.listening.playBtn'))}</button>
+          <div class="row-wrap" style="padding:16px;border-radius:10px;background:var(--surface-warm);border:1px solid var(--border);align-items:center;gap:10px">
+            ${ex.audioUrl ? `
+              <audio id="ls-audio" controls preload="metadata" src="${escapeHtml(ex.audioUrl)}" style="max-width:100%;height:38px"></audio>
+              <span class="tag tag-matcha">🎙️ VOICEVOX Audio</span>
+            ` : `
+              <button type="button" class="btn btn-primary" id="ls-play">▶ ${escapeHtml(t('study.listening.playBtn'))}</button>
+              <span class="tag">🔊 Web Speech TTS</span>
+            `}
             <button type="button" class="btn btn-secondary" id="ls-toggle">${escapeHtml(showScript ? t('study.listening.hideScript') : t('study.listening.showScript'))}</button>
           </div>
           ${showScript ? `
@@ -793,7 +895,11 @@ export function renderListening(container) {
     }));
     container.querySelector('#ls-speed')?.addEventListener('change', (e) => {
       speed = Number(e.target.value);
+      const audioEl = container.querySelector('#ls-audio');
+      if (audioEl) audioEl.playbackRate = speed;
     });
+    const audioElInit = container.querySelector('#ls-audio');
+    if (audioElInit) audioElInit.playbackRate = speed;
     container.querySelector('#ls-play')?.addEventListener('click', () => speakJP(ex.script, speed));
     container.querySelector('#ls-toggle')?.addEventListener('click', () => {
       showScript = !showScript;
@@ -828,6 +934,22 @@ export function renderReading(container) {
     const rQuestion = tField(r, 'question');
     const rOpts = tArray(r, 'options');
     const rGlossary = tArray(r, 'glossary');
+    const isEnRd = getLocale() !== 'vi';
+
+    function renderInteractivePassage(text) {
+      let safe = escapeHtml(text);
+      const terms = [...rGlossary]
+        .filter(([jp]) => jp && String(jp).length >= 1)
+        .sort((a, b) => String(b[0]).length - String(a[0]).length);
+      terms.forEach(([jp, gloss]) => {
+        const key = escapeHtml(jp);
+        const btn = `<button type="button" class="rd-tap-word" data-rd-word="${escapeHtml(jp)}" data-rd-gloss="${escapeHtml(gloss)}" style="background:rgba(196,58,43,0.09);border:none;border-bottom:2px dotted var(--torii);padding:0 2px;border-radius:4px;font:inherit;color:inherit;cursor:pointer">${key}</button>`;
+        if (safe.includes(key)) {
+          safe = safe.replace(key, btn);
+        }
+      });
+      return safe;
+    }
 
     container.innerHTML = `
       ${header(t('nav.study'), t('study.reading.title'), t('study.reading.subtitle'))}
@@ -847,7 +969,9 @@ export function renderReading(container) {
             </div>
           </div>
           <h2 style="margin:0;font-size:20px">${escapeHtml(rTitle)}</h2>
-          <p class="jp" style="font-size:17px;line-height:2.05;background:var(--surface-warm);padding:18px;border-radius:10px;border:1px solid var(--border);margin:0">${escapeHtml(showFuri ? r.furigana : r.jp)}</p>
+          <p class="text-xs text-muted" style="margin:0">💡 ${isEnRd ? 'Tap any highlighted word to look up and save to Flashcards.' : 'Chạm vào từ gạch chân trong bài đọc để xem nghĩa & lưu thẳng vào Flashcard.'}</p>
+          <p class="jp" style="font-size:17px;line-height:2.05;background:var(--surface-warm);padding:18px;border-radius:10px;border:1px solid var(--border);margin:0">${renderInteractivePassage(showFuri ? r.furigana : r.jp)}</p>
+          <div id="rd-lookup-card" class="hidden card card-compact" style="border-left:4px solid var(--torii);background:var(--bg)"></div>
           ${showVi ? `<div style="padding:12px 14px;background:var(--bg);border-radius:8px;font-size:13.5px">${escapeHtml(rTrans)}</div>` : ''}
           <div>
             <h3 style="margin:0 0 10px;font-size:15px">${escapeHtml(t('study.reading.questionPrefix', { num: 1 }))}: ${escapeHtml(rQuestion)}</h3>
@@ -872,18 +996,80 @@ export function renderReading(container) {
           <h3 style="margin:0 0 10px;font-size:15px">${escapeHtml(t('study.reading.glossaryTitle'))}</h3>
           <div class="stack" style="gap:8px">
             ${rGlossary.map(([jp, gloss]) => `
-              <div class="row-between" style="padding:9px 10px;border:1px solid var(--border);border-radius:8px">
-                <div>
+              <div class="row-between" style="padding:9px 10px;border:1px solid var(--border);border-radius:8px;gap:6px">
+                <div style="min-width:0;flex:1">
                   <div class="jp fw-700">${escapeHtml(jp)}</div>
                   <div class="text-xs text-muted">${escapeHtml(gloss)}</div>
                 </div>
-                <button type="button" class="btn btn-xs btn-ghost" data-gspk="${escapeHtml(jp)}" aria-label="${escapeHtml(t('common.listen'))}">🔊</button>
+                <div class="row" style="gap:2px;flex-shrink:0">
+                  <button type="button" class="btn btn-xs btn-ghost" data-gspk="${escapeHtml(jp)}" aria-label="${escapeHtml(t('common.listen'))}">🔊</button>
+                  <button type="button" class="btn btn-xs btn-secondary" data-gadd="${escapeHtml(jp)}" data-ggloss="${escapeHtml(gloss)}" title="${isEnRd ? 'Save to Flashcard' : 'Lưu vào Flashcard'}">＋</button>
+                </div>
               </div>
             `).join('')}
           </div>
         </aside>
       </div>
     `;
+
+    function saveWordToFlashcard(jp, gloss) {
+      const today = getJSTTodayISO();
+      let added = false;
+      updateState((st) => {
+        const exists = st.flashcards.some((c) => c.front === jp);
+        if (!exists) {
+          const deckId = st.flashcardDecks[0]?.id || 'deck-n5';
+          st.flashcards.push({
+            id: `fc-rd-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            deckId,
+            front: jp,
+            reading: '',
+            meaning: gloss,
+            example: rTitle,
+            box: 1,
+            reps: 0,
+            intervalDays: 0,
+            easeFactor: 2.5,
+            lastReview: null,
+            nextReview: today,
+          });
+          added = true;
+        }
+      });
+      toast(
+        added
+          ? (isEnRd ? `Saved "${jp}" to Flashcards!` : `Đã lưu "${jp}" vào Flashcard!`)
+          : (isEnRd ? `"${jp}" is already in Flashcards.` : `"${jp}" đã có trong Flashcard.`),
+        added ? 'success' : 'info'
+      );
+    }
+
+    container.querySelectorAll('[data-rd-word]').forEach((b) => b.addEventListener('click', () => {
+      const jp = b.dataset.rdWord;
+      const gloss = b.dataset.rdGloss;
+      const card = container.querySelector('#rd-lookup-card');
+      if (!card) return;
+      card.classList.remove('hidden');
+      card.innerHTML = `
+        <div class="row-between" style="gap:10px;flex-wrap:wrap">
+          <div>
+            <div class="jp fw-700" style="font-size:17px">${escapeHtml(jp)}</div>
+            <div class="text-sm text-muted">${escapeHtml(gloss)}</div>
+          </div>
+          <div class="row" style="gap:6px">
+            <button type="button" class="btn btn-xs btn-secondary" id="rd-lk-spk">🔊 ${escapeHtml(t('common.listen'))}</button>
+            <button type="button" class="btn btn-xs btn-primary" id="rd-lk-save">＋ Flashcard</button>
+          </div>
+        </div>
+      `;
+      card.querySelector('#rd-lk-spk')?.addEventListener('click', () => speakJP(jp, 0.85));
+      card.querySelector('#rd-lk-save')?.addEventListener('click', () => saveWordToFlashcard(jp, gloss));
+      speakJP(jp, 0.85);
+    }));
+
+    container.querySelectorAll('[data-gadd]').forEach((b) => b.addEventListener('click', () => {
+      saveWordToFlashcard(b.dataset.gadd, b.dataset.ggloss);
+    }));
 
     container.querySelectorAll('[data-ri]').forEach((b) => b.addEventListener('click', () => {
       idx = Number(b.dataset.ri);
@@ -1112,14 +1298,39 @@ export function renderFlashcard(container) {
     if (cardIdx >= cards.length) cardIdx = 0;
     const card = cards[cardIdx];
     const intervals = card ? previewIntervals(card) : null;
+    const stats = calcRetentionStats(deckCards, todayISO);
+    const isEnFc = getLocale() !== 'vi';
 
     container.innerHTML = `
       ${header(
         t('nav.study'),
         t('study.flashcard.title'),
         t('study.flashcard.subtitle'),
-        `<button type="button" class="btn btn-sm btn-primary" id="fc-toggle-add">${escapeHtml(showAdd ? t('study.flashcard.closeForm') : t('study.flashcard.addNewBtn'))}</button>`
+        `
+          <button type="button" class="btn btn-sm btn-secondary" id="fc-import-btn">📥 ${isEnFc ? 'Import Anki' : 'Nhập Anki (.csv)'}</button>
+          <button type="button" class="btn btn-sm btn-secondary" id="fc-export-btn">📤 ${isEnFc ? 'Export CSV' : 'Xuất CSV'}</button>
+          <button type="button" class="btn btn-sm btn-primary" id="fc-toggle-add">${escapeHtml(showAdd ? t('study.flashcard.closeForm') : t('study.flashcard.addNewBtn'))}</button>
+          <input type="file" id="fc-import-file" accept=".csv,.tsv,.txt" class="hidden" />
+        `
       )}
+      <div class="grid-4 mb-3" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px">
+        <div class="card card-compact">
+          <div class="text-xs text-muted">${isEnFc ? 'Due Today' : 'Đến hạn hôm nay'}</div>
+          <div class="mono fw-700" style="font-size:22px;color:var(--torii)">${stats.due}</div>
+        </div>
+        <div class="card card-compact">
+          <div class="text-xs text-muted">${isEnFc ? 'Retention Rate' : 'Tỷ lệ nhớ'}</div>
+          <div class="mono fw-700" style="font-size:22px;color:var(--matcha)">${stats.retentionPct}%</div>
+        </div>
+        <div class="card card-compact">
+          <div class="text-xs text-muted">${isEnFc ? 'Mastered' : 'Đã thuộc vững'}</div>
+          <div class="mono fw-700" style="font-size:22px">${stats.mastered}/${stats.total}</div>
+        </div>
+        <div class="card card-compact">
+          <div class="text-xs text-muted">${isEnFc ? 'Avg Ease (SM-2)' : 'Hệ số nhớ TB'}</div>
+          <div class="mono fw-700" style="font-size:22px">${stats.avgEase}</div>
+        </div>
+      </div>
       <div class="chip-bar">
         ${s.flashcardDecks.map((d) => {
           const cnt = s.flashcards.filter((c) => c.deckId === d.id).length;
@@ -1206,6 +1417,67 @@ export function renderFlashcard(container) {
     container.querySelector('#fc-toggle-add')?.addEventListener('click', () => {
       showAdd = !showAdd;
       draw();
+    });
+
+    container.querySelector('#fc-export-btn')?.addEventListener('click', () => {
+      const csv = exportAnkiCsv(deckCards);
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `japan-life-${deckId}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast(isEnFc ? 'Exported Anki CSV!' : 'Đã xuất file Anki CSV!', 'success');
+    });
+
+    const importFileInput = container.querySelector('#fc-import-file');
+    container.querySelector('#fc-import-btn')?.addEventListener('click', () => {
+      importFileInput?.click();
+    });
+    importFileInput?.addEventListener('change', async () => {
+      const file = importFileInput.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const drafts = parseAnkiCsv(text);
+        if (drafts.length === 0) {
+          toast(isEnFc ? 'No valid cards found in CSV.' : 'Không tìm thấy thẻ hợp lệ trong file CSV.', 'warning');
+          return;
+        }
+        const today = getJSTTodayISO();
+        let added = 0;
+        updateState((st) => {
+          const existing = new Set(st.flashcards.filter((c) => c.deckId === deckId).map((c) => c.front));
+          for (const d of drafts) {
+            if (existing.has(d.front)) continue;
+            existing.add(d.front);
+            st.flashcards.push({
+              id: `fc-anki-${Date.now()}-${added}-${Math.random().toString(36).slice(2, 5)}`,
+              deckId,
+              front: d.front,
+              reading: d.reading,
+              meaning: d.meaning,
+              example: d.example,
+              box: 1,
+              reps: 0,
+              intervalDays: 0,
+              easeFactor: 2.5,
+              lastReview: null,
+              nextReview: today,
+            });
+            added += 1;
+          }
+        });
+        toast(isEnFc ? `Imported ${added} cards from Anki CSV!` : `Đã nhập ${added} thẻ từ Anki CSV!`, 'success');
+        draw();
+      } catch {
+        toast(isEnFc ? 'Failed to read CSV file.' : 'Không đọc được file CSV.', 'error');
+      } finally {
+        importFileInput.value = '';
+      }
     });
 
     container.querySelectorAll('[data-deck]').forEach((b) => b.addEventListener('click', () => {

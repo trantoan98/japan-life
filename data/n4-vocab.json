@@ -1,0 +1,112 @@
+[
+  {
+    "id": "v-n4-1",
+    "word": "予約",
+    "reading": "よやく",
+    "meaning": "Đặt trước",
+    "meaningEn": "Reservation",
+    "level": "N4",
+    "pos": "noun/suru",
+    "example": "レストランを予約しました。",
+    "exampleVi": "Tôi đã đặt trước nhà hàng."
+  },
+  {
+    "id": "v-n4-2",
+    "word": "準備",
+    "reading": "じゅんび",
+    "meaning": "Chuẩn bị",
+    "meaningEn": "Preparation",
+    "level": "N4",
+    "pos": "noun/suru",
+    "example": "旅行の準備をしています。",
+    "exampleVi": "Tôi đang chuẩn bị cho chuyến du lịch."
+  },
+  {
+    "id": "v-n4-3",
+    "word": "説明",
+    "reading": "せつめい",
+    "meaning": "Giải thích",
+    "meaningEn": "Explanation",
+    "level": "N4",
+    "pos": "noun/suru",
+    "example": "もう一度説明してください。",
+    "exampleVi": "Vui lòng giải thích lại một lần nữa."
+  },
+  {
+    "id": "v-n4-4",
+    "word": "経験",
+    "reading": "けいけん",
+    "meaning": "Kinh nghiệm",
+    "meaningEn": "Experience",
+    "level": "N4",
+    "pos": "noun/suru",
+    "example": "日本での経験が役に立ちました。",
+    "exampleVi": "Kinh nghiệm ở Nhật rất có ích."
+  },
+  {
+    "id": "v-n4-5",
+    "word": "約束",
+    "reading": "やくそく",
+    "meaning": "Lời hứa / Cuộc hẹn",
+    "meaningEn": "Promise / Appointment",
+    "level": "N4",
+    "pos": "noun/suru",
+    "example": "友達と約束があります。",
+    "exampleVi": "Tôi có hẹn với bạn."
+  },
+  {
+    "id": "v-n4-6",
+    "word": "交通",
+    "reading": "こうつう",
+    "meaning": "Giao thông",
+    "meaningEn": "Traffic / Transit",
+    "level": "N4",
+    "pos": "noun",
+    "example": "ここは交通が便利です。",
+    "exampleVi": "Ở đây giao thông rất tiện."
+  },
+  {
+    "id": "v-n4-7",
+    "word": "安心",
+    "reading": "あんしん",
+    "meaning": "An tâm",
+    "meaningEn": "Relief / Peace of mind",
+    "level": "N4",
+    "pos": "na-adj/suru",
+    "example": "それを聞いて安心しました。",
+    "exampleVi": "Nghe vậy tôi thấy yên tâm."
+  },
+  {
+    "id": "v-n4-8",
+    "word": "故障",
+    "reading": "こしょう",
+    "meaning": "Hỏng hóc",
+    "meaningEn": "Breakdown / Malfunction",
+    "level": "N4",
+    "pos": "noun/suru",
+    "example": "エアコンが故障しました。",
+    "exampleVi": "Điều hòa bị hỏng rồi."
+  },
+  {
+    "id": "v-n4-9",
+    "word": "連絡",
+    "reading": "れんらく",
+    "meaning": "Liên lạc",
+    "meaningEn": "Contact",
+    "level": "N4",
+    "pos": "noun/suru",
+    "example": "遅れる場合は連絡してください。",
+    "exampleVi": "Nếu đến muộn hãy liên lạc nhé."
+  },
+  {
+    "id": "v-n4-10",
+    "word": "相談",
+    "reading": "そうだん",
+    "meaning": "Thảo luận / Tư vấn",
+    "meaningEn": "Consultation",
+    "level": "N4",
+    "pos": "noun/suru",
+    "example": "先輩に相談しました。",
+    "exampleVi": "Tôi đã hỏi ý kiến tiền bối."
+  }
+]

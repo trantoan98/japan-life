@@ -1,0 +1,57 @@
+[
+  {
+    "id": "v-n1-1",
+    "word": "円滑",
+    "reading": "えんかつ",
+    "meaning": "Trôi chảy / Suôn sẻ",
+    "meaningEn": "Smooth / Harmonious",
+    "level": "N1",
+    "pos": "na-adj",
+    "example": "円滑なコミュニケーションを心がける。",
+    "exampleVi": "Luôn cố gắng giao tiếp suôn sẻ."
+  },
+  {
+    "id": "v-n1-2",
+    "word": "妥当",
+    "reading": "だとう",
+    "meaning": "Hợp lý / Xác đáng",
+    "meaningEn": "Valid / Appropriate",
+    "level": "N1",
+    "pos": "na-adj",
+    "example": "その判断は極めて妥当だ。",
+    "exampleVi": "Phán đoán đó hết sức xác đáng."
+  },
+  {
+    "id": "v-n1-3",
+    "word": "迅速",
+    "reading": "じんそく",
+    "meaning": "Nhanh chóng / Kịp thời",
+    "meaningEn": "Swift / Prompt",
+    "level": "N1",
+    "pos": "na-adj",
+    "example": "迅速な復旧作業が行われた。",
+    "exampleVi": "Công tác khắc phục đã diễn ra nhanh chóng."
+  },
+  {
+    "id": "v-n1-4",
+    "word": "網羅",
+    "reading": "もうら",
+    "meaning": "Bao quát toàn diện",
+    "meaningEn": "Comprehensive coverage",
+    "level": "N1",
+    "pos": "noun/suru",
+    "example": "必要な知識を網羅している。",
+    "exampleVi": "Bao quát đầy đủ kiến thức cần thiết."
+  },
+  {
+    "id": "v-n1-5",
+    "word": "還元",
+    "reading": "かんげん",
+    "meaning": "Hoàn trả / Đóng góp lại",
+    "meaningEn": "Return / Give back",
+    "level": "N1",
+    "pos": "noun/suru",
+    "example": "利益を社会に還元する。",
+    "exampleVi": "Đóng góp lợi nhuận lại cho xã hội."
+  }
+]

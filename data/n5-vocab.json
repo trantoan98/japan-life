@@ -1,0 +1,134 @@
+[
+  {
+    "id": "v-n5-1",
+    "word": "電車",
+    "reading": "でんしゃ",
+    "meaning": "Tàu điện",
+    "meaningEn": "Train",
+    "level": "N5",
+    "pos": "noun",
+    "example": "毎日電車で会社へ行きます。",
+    "exampleVi": "Mỗi ngày tôi đi công ty bằng tàu điện."
+  },
+  {
+    "id": "v-n5-2",
+    "word": "駅",
+    "reading": "えき",
+    "meaning": "Nhà ga",
+    "meaningEn": "Station",
+    "level": "N5",
+    "pos": "noun",
+    "example": "駅の前で会いましょう。",
+    "exampleVi": "Hẹn gặp trước nhà ga nhé."
+  },
+  {
+    "id": "v-n5-3",
+    "word": "切符",
+    "reading": "きっぷ",
+    "meaning": "Vé (tàu, xe)",
+    "meaningEn": "Ticket",
+    "level": "N5",
+    "pos": "noun",
+    "example": "切符を買いました。",
+    "exampleVi": "Tôi đã mua vé."
+  },
+  {
+    "id": "v-n5-4",
+    "word": "病院",
+    "reading": "びょういん",
+    "meaning": "Bệnh viện",
+    "meaningEn": "Hospital",
+    "level": "N5",
+    "pos": "noun",
+    "example": "明日病院へ行きます。",
+    "exampleVi": "Ngày mai tôi sẽ đi bệnh viện."
+  },
+  {
+    "id": "v-n5-5",
+    "word": "薬",
+    "reading": "くすり",
+    "meaning": "Thuốc",
+    "meaningEn": "Medicine",
+    "level": "N5",
+    "pos": "noun",
+    "example": "食後に薬を飲みます。",
+    "exampleVi": "Tôi uống thuốc sau bữa ăn."
+  },
+  {
+    "id": "v-n5-6",
+    "word": "仕事",
+    "reading": "しごと",
+    "meaning": "Công việc",
+    "meaningEn": "Work / Job",
+    "level": "N5",
+    "pos": "noun",
+    "example": "仕事は九時に始まります。",
+    "exampleVi": "Công việc bắt đầu lúc 9 giờ."
+  },
+  {
+    "id": "v-n5-7",
+    "word": "時間",
+    "reading": "じかん",
+    "meaning": "Thời gian",
+    "meaningEn": "Time",
+    "level": "N5",
+    "pos": "noun",
+    "example": "時間がありません。",
+    "exampleVi": "Không có thời gian."
+  },
+  {
+    "id": "v-n5-8",
+    "word": "電話",
+    "reading": "でんわ",
+    "meaning": "Điện thoại",
+    "meaningEn": "Telephone",
+    "level": "N5",
+    "pos": "noun",
+    "example": "後で電話します。",
+    "exampleVi": "Lát nữa tôi sẽ gọi điện."
+  },
+  {
+    "id": "v-n5-9",
+    "word": "買い物",
+    "reading": "かいもの",
+    "meaning": "Mua sắm",
+    "meaningEn": "Shopping",
+    "level": "N5",
+    "pos": "noun",
+    "example": "スーパーで買い物をします。",
+    "exampleVi": "Tôi đi mua sắm ở siêu thị."
+  },
+  {
+    "id": "v-n5-10",
+    "word": "部屋",
+    "reading": "へや",
+    "meaning": "Căn phòng",
+    "meaningEn": "Room",
+    "level": "N5",
+    "pos": "noun",
+    "example": "部屋は静かです。",
+    "exampleVi": "Căn phòng yên tĩnh."
+  },
+  {
+    "id": "v-n5-11",
+    "word": "天気",
+    "reading": "てんき",
+    "meaning": "Thời tiết",
+    "meaningEn": "Weather",
+    "level": "N5",
+    "pos": "noun",
+    "example": "今日はいい天気ですね。",
+    "exampleVi": "Hôm nay thời tiết đẹp nhỉ."
+  },
+  {
+    "id": "v-n5-12",
+    "word": "お金",
+    "reading": "おかね",
+    "meaning": "Tiền bạc",
+    "meaningEn": "Money",
+    "level": "N5",
+    "pos": "noun",
+    "example": "お金を下ろします。",
+    "exampleVi": "Tôi đi rút tiền."
+  }
+]

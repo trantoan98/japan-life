@@ -1,0 +1,44 @@
+[
+  {
+    "char": "留",
+    "hanviet": "LƯU",
+    "meaning": "Lưu trú / Giữ lại",
+    "meaningEn": "Stay / Detain",
+    "level": "N2",
+    "on": "リュウ",
+    "kun": "と.まる",
+    "strokes": 10,
+    "words": [
+      "在留 (ざいりゅう) lưu trú",
+      "留学 (りゅうがく) du học"
+    ]
+  },
+  {
+    "char": "税",
+    "hanviet": "THUẾ",
+    "meaning": "Thuế",
+    "meaningEn": "Tax",
+    "level": "N2",
+    "on": "ゼイ",
+    "kun": "—",
+    "strokes": 12,
+    "words": [
+      "税金 (ぜいきん) tiền thuế",
+      "住民税 (じゅうみんぜい)"
+    ]
+  },
+  {
+    "char": "配",
+    "hanviet": "PHỐI",
+    "meaning": "Phân phối / Quan tâm",
+    "meaningEn": "Distribute",
+    "level": "N2",
+    "on": "ハイ",
+    "kun": "くば.る",
+    "strokes": 10,
+    "words": [
+      "配慮 (はいりょ) quan tâm",
+      "配達 (はいたつ) giao hàng"
+    ]
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "char": "続",
+    "hanviet": "TỤC",
+    "meaning": "Tiếp tục",
+    "meaningEn": "Continue",
+    "level": "N3",
+    "on": "ゾク",
+    "kun": "つづ.く",
+    "strokes": 13,
+    "words": [
+      "手続き (てつづき) thủ tục",
+      "連続 (れんぞく) liên tục"
+    ]
+  },
+  {
+    "char": "確",
+    "hanviet": "XÁC",
+    "meaning": "Chắc chắn",
+    "meaningEn": "Certain",
+    "level": "N3",
+    "on": "カク",
+    "kun": "たし.か",
+    "strokes": 15,
+    "words": [
+      "確認 (かくにん) xác nhận",
+      "正確 (せいかく) chính xác"
+    ]
+  },
+  {
+    "char": "契",
+    "hanviet": "KHẾ",
+    "meaning": "Khế ước / Hợp đồng",
+    "meaningEn": "Pledge",
+    "level": "N3",
+    "on": "ケイ",
+    "kun": "ちぎ.る",
+    "strokes": 9,
+    "words": [
+      "契約 (けいやく) hợp đồng"
+    ]
+  },
+  {
+    "char": "避",
+    "hanviet": "TỊ",
+    "meaning": "Tránh / Sơ tán",
+    "meaningEn": "Avoid",
+    "level": "N3",
+    "on": "ヒ",
+    "kun": "さ.ける",
+    "strokes": 16,
+    "words": [
+      "避難 (ひなん) sơ tán",
+      "回避 (かいひ) tránh"
+    ]
+  }
+]
