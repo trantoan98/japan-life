@@ -27,6 +27,8 @@ export default {
   'nav.earthquake': 'ငလျင်သတင်းနှင့်ကာကွယ်ရေး',
   'nav.salary': 'လစာတွက်ချက်မှု',
   'nav.templates': 'အီးမေးလ်နမူနာများ',
+  'nav.ai': 'AI လက်ထောက်',
+  'nav.community': 'ဒေသခံအသိုင်းအဝိုင်း',
   'nav.emergency': 'ဆေးရုံနှင့် အရေးပေါ်',
   'nav.adminGuides': 'ရုံးလုပ်ငန်းစဉ်များ',
   'nav.study': 'ဂျပန်စာလေ့လာရန်',

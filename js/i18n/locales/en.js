@@ -27,6 +27,8 @@ export default {
   'nav.earthquake': 'Earthquake Info',
   'nav.salary': 'Salary Calculator',
   'nav.templates': 'Email Templates',
+  'nav.ai': 'AI Assistant',
+  'nav.community': 'Community Hub',
   'nav.emergency': 'Hospitals & Emergency',
   'nav.adminGuides': 'Admin Procedures',
   'nav.study': 'LEARN JAPANESE',

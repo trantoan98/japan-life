@@ -27,6 +27,8 @@ export default {
   'nav.earthquake': '地震信息与防灾',
   'nav.salary': '到手工资计算',
   'nav.templates': '日语邮件模板',
+  'nav.ai': 'AI生活助手',
+  'nav.community': '地区社区',
   'nav.emergency': '医院与急救',
   'nav.adminGuides': '行政手续',
   'nav.study': '日语学习',

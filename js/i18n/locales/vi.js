@@ -27,6 +27,8 @@ export default {
   'nav.earthquake': 'Động đất (地震情報)',
   'nav.salary': 'Tính lương thực nhận',
   'nav.templates': 'Mẫu Email tiếng Nhật',
+  'nav.ai': 'Trợ lý AI Nhật Bản',
+  'nav.community': 'Cộng đồng theo tỉnh',
   'nav.emergency': 'Bệnh viện và cấp cứu',
   'nav.adminGuides': 'Thủ tục hành chính',
   'nav.study': 'HỌC TIẾNG NHẬT',

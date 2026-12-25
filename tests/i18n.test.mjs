@@ -18,7 +18,7 @@ import {
 } from '../js/i18n/index.js';
 
 const EXPECTED_LOCALES = ['vi', 'ja', 'en', 'zh-CN', 'ko', 'fil', 'ne', 'id', 'my', 'pt-BR'];
-const EXPECTED_KEY_COUNT = 684;
+const EXPECTED_KEY_COUNT = 686;
 
 // Full Vietnamese diacritic set for non-Latin-accented locales
 const VI_DIACRITIC_RE =

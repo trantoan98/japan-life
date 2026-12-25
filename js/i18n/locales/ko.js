@@ -27,6 +27,8 @@ export default {
   'nav.earthquake': '지진 정보 · 방재',
   'nav.salary': '실수령 급여 계산',
   'nav.templates': '일본어 이메일 템플릿',
+  'nav.ai': 'AI 생활 도우미',
+  'nav.community': '지역 커뮤니티',
   'nav.emergency': '병원·응급 연락',
   'nav.adminGuides': '행정 절차',
   'nav.study': '일본어 학습',

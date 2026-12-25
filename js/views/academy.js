@@ -708,6 +708,7 @@ function renderExamHub(container, navigate, { type, eyebrowKey, titleKey, subtit
                     ${answers[i] !== undefined && !ok ? `· ${escapeHtml(t('academy.exams.yourAnswer'))}: <span style="color:var(--danger)">${escapeHtml(pickedOpt)}</span>` : ''}
                   </div>
                   <div class="text-xs text-muted mt-1">${escapeHtml(t('academy.exams.explanation'))}: ${escapeHtml(tData(q, 'exp'))}</div>
+                  ${!ok ? `<div class="mt-2"><button type="button" class="btn btn-xs btn-secondary" data-ai-explain="${i}">🤖 ${isEnEx ? 'Explain with AI' : 'Phân tích câu sai bằng AI'}</button></div>` : ''}
                 </div>
               `;
             }).join('')}
@@ -718,6 +719,19 @@ function renderExamHub(container, navigate, { type, eyebrowKey, titleKey, subtit
           draw();
         });
         container.querySelector('#ex-history')?.addEventListener('click', () => navigate('account-results'));
+        container.querySelectorAll('[data-ai-explain]').forEach((btn) => btn.addEventListener('click', () => {
+          const qi = Number(btn.dataset.aiExplain);
+          const q = qs[qi];
+          if (!q) return;
+          const qOpts = tArray(q, 'options');
+          navigate('life-ai', {
+            tab: 'exam',
+            question: tData(q, 'q'),
+            userOption: answers[qi] !== undefined ? (qOpts[answers[qi]] ?? '') : '',
+            correctOption: qOpts[q.ans] ?? '',
+            explanation: tData(q, 'exp'),
+          });
+        }));
         return;
       }
 

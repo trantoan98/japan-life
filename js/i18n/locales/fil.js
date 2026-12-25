@@ -27,6 +27,8 @@ export default {
   'nav.earthquake': 'Impormasyon sa Lindol',
   'nav.salary': 'Kalkulator ng Sahod',
   'nav.templates': 'Template ng Email',
+  'nav.ai': 'AI Assistant',
+  'nav.community': 'Komunidad',
   'nav.emergency': 'Ospital at Emerhensya',
   'nav.adminGuides': 'Prosesong Pampamahalaan',
   'nav.study': 'MAG-ARAL NG NIHONGO',

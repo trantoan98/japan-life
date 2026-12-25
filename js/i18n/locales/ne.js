@@ -27,6 +27,8 @@ export default {
   'nav.earthquake': 'भूकम्प जानकारी',
   'nav.salary': 'तलब गणना',
   'nav.templates': 'इमेल नमुनाहरू',
+  'nav.ai': 'AI सहायक',
+  'nav.community': 'समुदाय केन्द्र',
   'nav.emergency': 'अस्पताल र आपतकालीन',
   'nav.adminGuides': 'प्रशासनिक प्रक्रियाहरू',
   'nav.study': 'जापानी भाषा सिक्नुहोस्',

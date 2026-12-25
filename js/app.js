@@ -47,6 +47,8 @@ import {
   renderSalaryCalc,
   renderTemplates,
 } from './views/tools.js';
+import { renderAiAssistant } from './views/ai.js';
+import { renderCommunity } from './views/community.js';
 import {
   renderKana,
   renderVocab,
@@ -101,6 +103,8 @@ const NAV_TREE = [
       { id: 'life-earthquake', labelKey: 'nav.earthquake', render: renderEarthquake },
       { id: 'life-salary', labelKey: 'nav.salary', render: renderSalaryCalc },
       { id: 'life-templates', labelKey: 'nav.templates', render: renderTemplates },
+      { id: 'life-ai', labelKey: 'nav.ai', render: renderAiAssistant },
+      { id: 'life-community', labelKey: 'nav.community', render: renderCommunity },
       { id: 'life-emergency', labelKey: 'nav.emergency', render: renderEmergency },
       { id: 'life-admin', labelKey: 'nav.adminGuides', render: renderAdminGuides },
     ],

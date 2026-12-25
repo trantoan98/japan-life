@@ -27,6 +27,8 @@ export default {
   'nav.earthquake': '地震情報・防災',
   'nav.salary': '手取り給与計算',
   'nav.templates': 'メール・連絡テンプレ',
+  'nav.ai': 'AI生活アシスタント',
+  'nav.community': '地域コミュニティ',
   'nav.emergency': '病院・緊急連絡先',
   'nav.adminGuides': '行政手続き',
   'nav.study': '日本語学習',

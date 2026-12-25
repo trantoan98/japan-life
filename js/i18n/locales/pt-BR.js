@@ -27,6 +27,8 @@ export default {
   'nav.earthquake': 'Alertas de Terremoto',
   'nav.salary': 'Calculadora Salarial',
   'nav.templates': 'Modelos de E-mail',
+  'nav.ai': 'Assistente de IA',
+  'nav.community': 'Comunidade Regional',
   'nav.emergency': 'Hospitais e emergência',
   'nav.adminGuides': 'Trâmites e burocracia',
   'nav.study': 'ESTUDAR JAPONÊS',

@@ -27,6 +27,8 @@ export default {
   'nav.earthquake': 'Info Gempa Bumi',
   'nav.salary': 'Kalkulator Gaji',
   'nav.templates': 'Template Email',
+  'nav.ai': 'Asisten AI',
+  'nav.community': 'Komunitas Prefektur',
   'nav.emergency': 'Rumah Sakit & Darurat',
   'nav.adminGuides': 'Prosedur Administrasi',
   'nav.study': 'BELAJAR BAHASA JEPANG',
