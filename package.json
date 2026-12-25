@@ -1,0 +1,52 @@
+{
+  "name": "japan-life",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JAPAN LIFE — Multilingual companion for living in Japan, JLPT/JFT-Basic/Tokutei Ginou learning, and offline essential tools.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build-web.mjs",
+    "build:mobile": "node scripts/build-web.mjs --mobile",
+    "test": "node --test",
+    "lint": "node --check sw.js && find js scripts -type f \\( -name '*.js' -o -name '*.mjs' \\) -exec node --check {} +",
+    "assets": "python3 scripts/generate-assets.py",
+    "check": "npm run lint && npm test && npm run build:mobile",
+    "serve": "python3 -m http.server 4173 --directory dist",
+    "cap:sync": "npm run build:mobile && npx cap sync",
+    "cap:android": "npx cap open android",
+    "cap:ios": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/browser": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/filesystem": "^7.0.0",
+    "@capacitor/geolocation": "^7.0.0",
+    "@capacitor/haptics": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
+    "@capacitor/keyboard": "^7.0.0",
+    "@capacitor/local-notifications": "^7.0.0",
+    "@capacitor/preferences": "^7.0.0",
+    "@capacitor/share": "^7.0.0",
+    "@capacitor/splash-screen": "^7.0.0",
+    "@capacitor/status-bar": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  },
+  "keywords": [
+    "japan",
+    "jlpt",
+    "jft-basic",
+    "tokutei-ginou",
+    "japanese",
+    "capacitor",
+    "pwa",
+    "offline-first"
+  ],
+  "license": "UNLICENSED"
+}

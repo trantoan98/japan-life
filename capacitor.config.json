@@ -1,0 +1,52 @@
+{
+  "appId": "jp.japanlife.app",
+  "appName": "JAPAN LIFE",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "backgroundColor": "#FAF8F5",
+  "server": {
+    "androidScheme": "https",
+    "allowNavigation": []
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "limitsNavigationsToAppBoundDomains": false,
+    "scrollEnabled": true
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1600,
+      "launchAutoHide": true,
+      "launchFadeOutDuration": 250,
+      "backgroundColor": "#FAF8F5",
+      "androidSplashResourceName": "splash",
+      "androidScaleType": "CENTER_CROP",
+      "showSpinner": false,
+      "splashFullScreen": false,
+      "splashImmersive": false
+    },
+    "StatusBar": {
+      "style": "LIGHT",
+      "backgroundColor": "#FAF8F5",
+      "overlaysWebView": false
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_launcher_foreground",
+      "iconColor": "#C43A2B",
+      "sound": "default"
+    },
+    "Preferences": {
+      "group": "jp.japanlife.app.preferences"
+    },
+    "Keyboard": {
+      "resize": "body",
+      "style": "DEFAULT",
+      "resizeOnFullScreen": true
+    }
+  }
+}
