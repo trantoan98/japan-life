@@ -1860,12 +1860,17 @@ export function renderTrash(container) {
     const s = getState();
     const ward = TRASH_WARDS.find((w) => w.ward === s.selectedWard) || TRASH_WARDS[0];
     const sched = ward.schedule || {};
-    const items = Object.entries(sched).map(([day, val]) => ({
-      type: Array.isArray(val) ? val.join(', ') : String(val || ''),
-      days: [day],
-      note: ward.time || '',
-      bags: ward.bagRule || '',
-    }));
+    const items = Object.entries(sched)
+      .filter(([, val]) => {
+        const txt = (Array.isArray(val) ? val.join(', ') : String(val || '')).toLowerCase();
+        return txt.trim() !== '' && !txt.includes('nghỉ thu gom') && !txt.includes('no collection');
+      })
+      .map(([day, val]) => ({
+        type: Array.isArray(val) ? val.join(', ') : String(val || ''),
+        days: [day],
+        note: ward.time || '',
+        bags: ward.bagRule || '',
+      }));
     const ics = buildTrashScheduleIcs(ward.ward, items);
     const slug = ward.ward.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     downloadIcsFile(`lich-do-rac-${slug}.ics`, ics);
