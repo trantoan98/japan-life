@@ -1793,7 +1793,7 @@ table.data-table tbody tr:hover td {
   display: grid;
   place-items: center;
   padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
-  z-index: 90;
+  z-index: 130;
   animation: fadeIn 0.15s ease;
 }
 
@@ -1805,7 +1805,8 @@ table.data-table tbody tr:hover td {
 .modal-card {
   width: 100%;
   max-width: 640px;
-  max-height: 88vh;
+  max-height: 86vh;
+  max-height: min(86dvh, 720px);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -1824,6 +1825,7 @@ table.data-table tbody tr:hover td {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 .modal-head h2 {
@@ -1836,6 +1838,8 @@ table.data-table tbody tr:hover td {
   padding: 20px;
   overflow-y: auto;
   flex: 1;
+  min-height: 0;
+  -webkit-overflow-scrolling: touch;
 }
 
 .modal-footer {
@@ -1845,6 +1849,7 @@ table.data-table tbody tr:hover td {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .search-dialog {
@@ -1917,8 +1922,9 @@ table.data-table tbody tr:hover td {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  z-index: 120;
+  z-index: 95;
   max-width: 340px;
+  pointer-events: none;
 }
 
 .toast {
@@ -1932,6 +1938,7 @@ table.data-table tbody tr:hover td {
   align-items: center;
   gap: 8px;
   animation: slideUp 0.2s ease;
+  pointer-events: none;
 }
 
 .toast.success { background: var(--matcha); }

@@ -47,7 +47,7 @@ import {
   restorePurchases,
 } from '../services/iap.js';
 import { PDF_RESOURCES } from '../data/academy.js';
-import { applyTheme, openLanguageModal, switchLocale } from '../app.js';
+import { applyTheme, openLanguageModal, switchLocale } from '../shell.js';
 
 const LEGAL_LAST_UPDATED = '2026-12-25';
 const APP_VERSION = '1.0.0';

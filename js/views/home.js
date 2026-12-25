@@ -11,6 +11,7 @@ import {
 } from '../utils/date.js';
 import { getDueCards } from '../utils/srs.js';
 import { fetchLiveWeather, fetchLiveFxRates } from '../services/api.js';
+import { openLanguageModal } from '../shell.js';
 
 const WEEKDAY_SHORT_KEYS = {
   'CN': 'days.shortSun',
@@ -304,10 +305,12 @@ export function renderHome(container, navigate) {
     el.addEventListener('click', () => navigate(el.dataset.go));
   });
   container.querySelector('#home-lang-btn')?.addEventListener('click', () => {
-    import('../app.js').then(({ openLanguageModal }) => {
-      if (typeof openLanguageModal === 'function') openLanguageModal();
-    }).catch(() => {});
+    hapticSafeOpenLang();
   });
+
+  function hapticSafeOpenLang() {
+    openLanguageModal();
+  }
 
   // Async live weather KPI hydration
   fetchLiveWeather(tokyoBase).then((res) => {

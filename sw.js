@@ -1,6 +1,6 @@
 // Offline-first Service Worker for JAPAN LIFE
-const CACHE_NAME = 'japan-life-v1.0.0';
-const API_CACHE_NAME = 'japan-life-api-v1.0.0';
+const CACHE_NAME = 'japan-life-v1.0.2';
+const API_CACHE_NAME = 'japan-life-api-v1.0.2';
 const EXTERNAL_API_HOSTS = new Set([
   'api.open-meteo.com',
   'open.er-api.com',
@@ -70,7 +70,8 @@ async function networkFirstApi(request) {
 
 async function staleWhileRevalidate(request) {
   const cache = await caches.open(CACHE_NAME);
-  const cached = await cache.match(request, { ignoreSearch: false });
+  const cached = (await cache.match(request, { ignoreSearch: false }))
+    || (await cache.match(request, { ignoreSearch: true }));
 
   const fetchPromise = fetch(request)
     .then((response) => {
@@ -100,6 +101,34 @@ async function staleWhileRevalidate(request) {
   });
 }
 
+async function networkFirstSameOrigin(request) {
+  const cache = await caches.open(CACHE_NAME);
+  try {
+    const response = await fetch(request.url, { cache: 'reload', credentials: 'same-origin' });
+    if (response && response.ok && response.status === 200) {
+      if (response.type === 'basic') {
+        cache.put(request, response.clone()).catch(() => {});
+      }
+      return response;
+    }
+  } catch {
+    // fall back to cache below
+  }
+
+  const cached = (await cache.match(request, { ignoreSearch: false }))
+    || (await cache.match(request, { ignoreSearch: true }));
+  if (cached) return cached;
+  if (request.mode === 'navigate') {
+    const fallback = await cache.match('./index.html');
+    if (fallback) return fallback;
+  }
+  return new Response('Offline', {
+    status: 503,
+    statusText: 'Offline',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+  });
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
@@ -119,6 +148,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (url.origin === self.location.origin) {
-    event.respondWith(staleWhileRevalidate(request));
+    const isCodeOrDoc = request.mode === 'navigate' || /\.(?:html|css|js|mjs)$/i.test(url.pathname);
+    event.respondWith(isCodeOrDoc ? networkFirstSameOrigin(request) : staleWhileRevalidate(request));
   }
 });
