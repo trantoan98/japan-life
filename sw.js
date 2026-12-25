@@ -1,9 +1,10 @@
 // Offline-first Service Worker for JAPAN LIFE
-const CACHE_NAME = 'japan-life-v1.0.2';
-const API_CACHE_NAME = 'japan-life-api-v1.0.2';
+const CACHE_NAME = 'japan-life-v1.1.0';
+const API_CACHE_NAME = 'japan-life-api-v1.1.0';
 const EXTERNAL_API_HOSTS = new Set([
   'api.open-meteo.com',
   'open.er-api.com',
+  'api.p2pquake.net',
 ]);
 
 const PRECACHE_ASSETS = [

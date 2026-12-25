@@ -44,6 +44,35 @@ import {
   cancelLocalNotification,
   confirmAndCall,
 } from '../services/native.js';
+import { buildTrashScheduleIcs, downloadIcsFile } from '../utils/ics.js';
+
+let leafletLoadPromise = null;
+function loadLeaflet() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') {
+    return Promise.reject(new Error('no_dom'));
+  }
+  if (window.L && typeof window.L.map === 'function') {
+    return Promise.resolve(window.L);
+  }
+  if (leafletLoadPromise) return leafletLoadPromise;
+  leafletLoadPromise = new Promise((resolve, reject) => {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    document.head.appendChild(css);
+
+    const script = document.createElement('script');
+    script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    script.async = true;
+    script.onload = () => (window.L ? resolve(window.L) : reject(new Error('leaflet_missing')));
+    script.onerror = () => {
+      leafletLoadPromise = null;
+      reject(new Error('leaflet_load_failed'));
+    };
+    document.head.appendChild(script);
+  });
+  return leafletLoadPromise;
+}
 
 const WEEKDAY_SHORT_KEYS = {
   'CN': 'days.shortSun',
@@ -658,16 +687,26 @@ export function renderMap(container, _navigate, params = {}) {
     }
   }
 
+  const isEn = getLocale() !== 'vi';
   container.innerHTML = `
-    ${header(t('nav.life'), t('life.map.title'), t('life.map.subtitle'))}
+    ${header(
+      t('nav.life'),
+      t('life.map.title'),
+      t('life.map.subtitle'),
+      `
+        <button type="button" class="btn btn-secondary btn-sm" id="map-gps-btn">📍 ${isEn ? 'My location' : 'Vị trí của tôi'}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="map-mode-toggle">🗺️ OpenStreetMap</button>
+      `
+    )}
     <div class="chip-bar" id="map-city-bar" aria-label="${escapeHtml(t('life.map.cityLabel'))}"></div>
     <div class="chip-bar" id="map-layer-bar"></div>
     <div class="grid-sidebar-right">
       <div class="map-container">
+        <div id="leaflet-map-host" class="hidden" style="width:100%;height:480px;border-radius:12px;z-index:1"></div>
         <svg id="jp-map-svg" class="map-svg" viewBox="0 0 900 480" role="img" aria-label="${escapeHtml(t('life.map.title'))}">
           <g id="map-viewport" transform="translate(0 0) scale(1)"></g>
         </svg>
-        <div class="map-controls">
+        <div class="map-controls" id="svg-map-controls">
           <button type="button" class="map-ctrl-btn" id="map-zoom-in" aria-label="${escapeHtml(t('life.map.zoomIn'))}" title="${escapeHtml(t('life.map.zoomIn'))}">+</button>
           <button type="button" class="map-ctrl-btn" id="map-zoom-out" aria-label="${escapeHtml(t('life.map.zoomOut'))}" title="${escapeHtml(t('life.map.zoomOut'))}">−</button>
           <button type="button" class="map-ctrl-btn" id="map-reset" aria-label="${escapeHtml(t('life.map.reset'))}" title="${escapeHtml(t('life.map.reset'))}" style="font-size:13px">↺</button>
@@ -809,9 +848,134 @@ export function renderMap(container, _navigate, params = {}) {
   svg.addEventListener('pointercancel', onPointerEnd);
   svg.addEventListener('wheel', onWheel, { passive: false });
 
+  let leafletMap = null;
+  let leafletMarkers = [];
+  let userMarker = null;
+  let osmMode = false;
+
+  const leafletHost = container.querySelector('#leaflet-map-host');
+  const svgControls = container.querySelector('#svg-map-controls');
+  const modeBtn = container.querySelector('#map-mode-toggle');
+  const gpsBtn = container.querySelector('#map-gps-btn');
+
+  function syncLeafletMarkers(centerToCity = false) {
+    if (!leafletMap || !window.L) return;
+    leafletMarkers.forEach((m) => leafletMap.removeLayer(m));
+    leafletMarkers = [];
+    const city = getActiveCity();
+    if (centerToCity && Number.isFinite(city.lat) && Number.isFinite(city.lng)) {
+      leafletMap.setView([city.lat, city.lng], 13);
+    }
+    getVisiblePlaces().forEach((p) => {
+      if (!Number.isFinite(p.lat) || !Number.isFinite(p.lng)) return;
+      const isSel = selected?.id === p.id;
+      const col = CAT_COLORS[p.category] || '#C43A2B';
+      const marker = window.L.circleMarker([p.lat, p.lng], {
+        radius: isSel ? 10 : 7,
+        color: '#FFFFFF',
+        weight: 2,
+        fillColor: col,
+        fillOpacity: 0.95,
+      }).addTo(leafletMap);
+      marker.bindTooltip(escapeHtml(locField(p, 'name')));
+      marker.on('click', () => {
+        selected = p;
+        renderMapContent();
+        syncLeafletMarkers(false);
+      });
+      leafletMarkers.push(marker);
+    });
+  }
+
+  async function enableOsmMode() {
+    if (!leafletHost) return;
+    if (modeBtn) modeBtn.disabled = true;
+    try {
+      const L = await loadLeaflet();
+      leafletHost.classList.remove('hidden');
+      svg.classList.add('hidden');
+      svgControls?.classList.add('hidden');
+      osmMode = true;
+      if (modeBtn) modeBtn.textContent = isEn ? '📐 Offline SVG' : '📐 Bản đồ SVG';
+      const city = getActiveCity();
+      if (!leafletMap) {
+        leafletMap = L.map(leafletHost).setView([city.lat || 35.6812, city.lng || 139.7671], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; OpenStreetMap',
+        }).addTo(leafletMap);
+      }
+      setTimeout(() => leafletMap?.invalidateSize(), 60);
+      syncLeafletMarkers(true);
+    } catch {
+      toast(isEn ? 'OpenStreetMap unavailable offline — using SVG map' : 'Không tải được OpenStreetMap (offline) — dùng bản đồ SVG', 'warning');
+      osmMode = false;
+    } finally {
+      if (modeBtn) modeBtn.disabled = false;
+    }
+  }
+
+  modeBtn?.addEventListener('click', () => {
+    if (osmMode) {
+      osmMode = false;
+      leafletHost?.classList.add('hidden');
+      svg.classList.remove('hidden');
+      svgControls?.classList.remove('hidden');
+      if (modeBtn) modeBtn.textContent = '🗺️ OpenStreetMap';
+    } else {
+      enableOsmMode();
+    }
+  });
+
+  gpsBtn?.addEventListener('click', async () => {
+    gpsBtn.disabled = true;
+    try {
+      const coords = await getCurrentPosition();
+      if (!coords || !Number.isFinite(coords.lat) || !Number.isFinite(coords.lng)) {
+        toast(isEn ? 'Unable to get GPS location' : 'Không lấy được vị trí GPS', 'warning');
+        return;
+      }
+      const nearest = findNearestItem(MAP_CITIES, coords);
+      if (nearest.item) {
+        cityId = nearest.item.id;
+        renderCityChips();
+        renderMapContent();
+      }
+      if (!osmMode) await enableOsmMode();
+      if (leafletMap && window.L) {
+        leafletMap.setView([coords.lat, coords.lng], 15);
+        if (userMarker) leafletMap.removeLayer(userMarker);
+        userMarker = window.L.circleMarker([coords.lat, coords.lng], {
+          radius: 9,
+          color: '#FFFFFF',
+          weight: 3,
+          fillColor: '#2563EB',
+          fillOpacity: 1,
+        }).addTo(leafletMap).bindPopup(isEn ? 'You are here' : 'Vị trí của bạn').openPopup();
+      }
+      toast(isEn ? 'Centered on your location' : 'Đã định vị khu vực của bạn', 'success');
+    } catch {
+      toast(isEn ? 'Location permission denied or unavailable' : 'Không có quyền truy cập GPS', 'warning');
+    } finally {
+      gpsBtn.disabled = false;
+    }
+  });
+
+  const origRenderMapContent = renderMapContent;
+  const wrappedSync = () => {
+    origRenderMapContent();
+    if (osmMode) syncLeafletMarkers(false);
+  };
+  container.querySelector('#map-city-bar')?.addEventListener('click', () => {
+    if (osmMode) setTimeout(() => syncLeafletMarkers(true), 0);
+  });
+  container.querySelector('#map-layer-bar')?.addEventListener('click', () => {
+    if (osmMode) setTimeout(() => syncLeafletMarkers(false), 0);
+  });
+
   renderCityChips();
   renderLayerChips();
-  renderMapContent();
+  wrappedSync();
 
   return () => {
     activePointers.clear();
@@ -820,6 +984,10 @@ export function renderMap(container, _navigate, params = {}) {
     svg.removeEventListener('pointerup', onPointerEnd);
     svg.removeEventListener('pointercancel', onPointerEnd);
     svg.removeEventListener('wheel', onWheel);
+    if (leafletMap) {
+      leafletMap.remove();
+      leafletMap = null;
+    }
   };
 }
 
@@ -1659,8 +1827,14 @@ export function renderTrash(container) {
   const s0 = getState();
   const initialWard = TRASH_WARDS.find((w) => w.ward === s0.selectedWard) || TRASH_WARDS[0];
 
+  const isEnTrash = getLocale() !== 'vi';
   container.innerHTML = `
-    ${header(t('nav.life'), t('life.trash.title'), t('life.trash.subtitle'))}
+    ${header(
+      t('nav.life'),
+      t('life.trash.title'),
+      t('life.trash.subtitle'),
+      `<button type="button" class="btn btn-primary btn-sm" id="trash-export-ics">📅 ${isEnTrash ? 'Export .ics' : 'Xuất lịch .ics'}</button>`
+    )}
     <div class="card mb-3">
       <div class="field mb-2" style="max-width:340px">
         <label for="trash-ward">${escapeHtml(t('life.trash.selectWard'))}</label>
@@ -1681,6 +1855,22 @@ export function renderTrash(container) {
       <div class="grid-3" id="trash-results"></div>
     </div>
   `;
+
+  container.querySelector('#trash-export-ics')?.addEventListener('click', () => {
+    const s = getState();
+    const ward = TRASH_WARDS.find((w) => w.ward === s.selectedWard) || TRASH_WARDS[0];
+    const sched = ward.schedule || {};
+    const items = Object.entries(sched).map(([day, val]) => ({
+      type: Array.isArray(val) ? val.join(', ') : String(val || ''),
+      days: [day],
+      note: ward.time || '',
+      bags: ward.bagRule || '',
+    }));
+    const ics = buildTrashScheduleIcs(ward.ward, items);
+    const slug = ward.ward.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    downloadIcsFile(`lich-do-rac-${slug}.ics`, ics);
+    toast(isEnTrash ? 'Downloaded .ics — import into Google/Apple Calendar!' : 'Đã tải file .ics — nhập vào Google/Apple Calendar để báo chuông!', 'success');
+  });
 
   container.querySelector('#trash-ward').addEventListener('change', (e) => {
     updateState((st) => {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://api.open-meteo.com https://open.er-api.com; object-src 'none'; base-uri 'none'; form-action 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://unpkg.com; connect-src 'self' https://api.open-meteo.com https://open.er-api.com https://api.p2pquake.net; object-src 'none'; base-uri 'none'; form-action 'self';" />
   <meta name="theme-color" content="#FAF8F5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -11,6 +11,17 @@
   <meta name="apple-mobile-web-app-title" content="JAPAN LIFE" />
   <title>JAPAN LIFE — Cuộc sống Nhật Bản, Học tiếng Nhật &amp; Japan Academy</title>
   <meta name="description" content="Ứng dụng đa ngôn ngữ hỗ trợ sinh sống, học tiếng Nhật N5-N1, luyện thi JLPT/JFT-Basic/Tokutei Ginou và tra cứu tiện ích thiết yếu tại Nhật Bản — hoạt động ngoại tuyến." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="JAPAN LIFE" />
+  <meta property="og:title" content="JAPAN LIFE — Cuộc sống Nhật Bản, Học tiếng Nhật &amp; Tiện ích Offline" />
+  <meta property="og:description" content="Cẩm nang sống tại Nhật: thời tiết 47 tỉnh thành, tỷ giá JPY/VND trực tiếp, cảnh báo động đất P2PQuake, tính lương thực nhận, mẫu email tiếng Nhật, lịch đổ rác &amp; Flashcard JLPT." />
+  <meta property="og:image" content="./assets/hero_japan_life.webp" />
+  <meta property="og:image:alt" content="JAPAN LIFE — Living &amp; Learning in Japan" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="JAPAN LIFE — Cuộc sống Nhật Bản &amp; Học tiếng Nhật" />
+  <meta name="twitter:description" content="Ứng dụng đa ngôn ngữ hỗ trợ sinh sống, học tiếng Nhật N5-N1 và tra cứu tiện ích thiết yếu tại Nhật Bản." />
+  <meta name="twitter:image" content="./assets/hero_japan_life.webp" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C43A2B'/%3E%3Ctext x='32' y='45' font-family='serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23FFFFFF'%3E%E6%97%A5%3C/text%3E%3C/svg%3E" />

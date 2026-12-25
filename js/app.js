@@ -43,6 +43,11 @@ import {
   renderAdminGuides,
 } from './views/life.js';
 import {
+  renderEarthquake,
+  renderSalaryCalc,
+  renderTemplates,
+} from './views/tools.js';
+import {
   renderKana,
   renderVocab,
   renderGrammar,
@@ -93,6 +98,9 @@ const NAV_TREE = [
       { id: 'life-fx', labelKey: 'nav.fx', render: renderFx },
       { id: 'life-holidays', labelKey: 'nav.holidays', render: renderHolidays },
       { id: 'life-trash', labelKey: 'nav.trash', render: renderTrash },
+      { id: 'life-earthquake', labelKey: 'life.earthquake.nav', render: renderEarthquake },
+      { id: 'life-salary', labelKey: 'life.salary.nav', render: renderSalaryCalc },
+      { id: 'life-templates', labelKey: 'life.templates.nav', render: renderTemplates },
       { id: 'life-emergency', labelKey: 'nav.emergency', render: renderEmergency },
       { id: 'life-admin', labelKey: 'nav.adminGuides', render: renderAdminGuides },
     ],
@@ -457,6 +465,14 @@ function renderStaticChrome() {
   ensureRoleSwitchButton();
 }
 
+function resolveNavLabel(key) {
+  const isEn = getLocale() !== 'vi';
+  if (key === 'life.earthquake.nav') return isEn ? 'Earthquake (地震)' : 'Động đất (地震情報)';
+  if (key === 'life.salary.nav') return isEn ? 'Salary Calc (手取り)' : 'Tính lương thực nhận';
+  if (key === 'life.templates.nav') return isEn ? 'Email Templates' : 'Mẫu Email tiếng Nhật';
+  return t(key);
+}
+
 function renderSidebar() {
   const nav = document.getElementById('sidebar-nav');
   if (!nav) return;
@@ -476,7 +492,7 @@ function renderSidebar() {
         <div class="nav-group-items">
           ${g.items.map((item) => `
             <button type="button" class="nav-item ${currentRoute === item.id ? 'active' : ''}" data-route="${escapeHtml(item.id)}">
-              <span>${escapeHtml(t(item.labelKey))}</span>
+              <span>${escapeHtml(resolveNavLabel(item.labelKey))}</span>
             </button>
           `).join('')}
         </div>
@@ -556,7 +572,7 @@ function setBreadcrumb(routeId) {
   if (routeId === 'home') {
     el.innerHTML = `<span class="breadcrumb-group">${escapeHtml(t('app.title'))}</span><span class="crumb-sep">/</span><strong>${escapeHtml(t('nav.home'))}</strong>`;
   } else {
-    el.innerHTML = `<span class="breadcrumb-group">${escapeHtml(t(meta.groupLabelKey))}</span><span class="crumb-sep">/</span><strong>${escapeHtml(t(meta.labelKey))}</strong>`;
+    el.innerHTML = `<span class="breadcrumb-group">${escapeHtml(t(meta.groupLabelKey))}</span><span class="crumb-sep">/</span><strong>${escapeHtml(resolveNavLabel(meta.labelKey))}</strong>`;
   }
 }
 
@@ -750,7 +766,7 @@ function renderSearchResults(raw) {
 
   ROUTE_MAP.forEach((meta, id) => {
     if (meta.adminOnly && !adminEnabled) return;
-    const label = t(meta.labelKey);
+    const label = resolveNavLabel(meta.labelKey);
     const groupLabel = t(meta.groupLabelKey);
     const haystack = `${label} ${groupLabel} ${id}`.toLowerCase();
     if (!q || haystack.includes(q)) {

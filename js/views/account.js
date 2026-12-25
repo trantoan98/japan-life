@@ -48,6 +48,7 @@ import {
 } from '../services/iap.js';
 import { PDF_RESOURCES } from '../data/academy.js';
 import { applyTheme, openLanguageModal, switchLocale } from '../shell.js';
+import { buildVisaExpiryIcs, downloadIcsFile } from '../utils/ics.js';
 
 const LEGAL_LAST_UPDATED = '2026-12-25';
 const APP_VERSION = '1.0.0';
@@ -266,6 +267,7 @@ export function renderProfile(container, navigate) {
         </div>
         <hr class="divider" style="width:100%;margin:4px 0"/>
         <div class="stack" style="width:100%;gap:8px">
+          <button type="button" class="btn btn-primary btn-sm" style="width:100%" id="pf-export-visa-ics">📅 ${getLocale() !== 'vi' ? 'Export Visa .ics' : 'Xuất hạn Visa .ics'}</button>
           <button type="button" class="btn btn-secondary btn-sm" style="width:100%" id="pf-go-settings">${escapeHtml(t('nav.settings'))}</button>
           <button type="button" class="btn btn-ghost btn-sm" style="width:100%" id="pf-go-legal">${escapeHtml(t('nav.legal'))}</button>
         </div>
@@ -415,6 +417,21 @@ export function renderProfile(container, navigate) {
 
     toast(t('account.profile.savedToast'), 'success');
     renderProfile(container, navigate);
+  });
+
+  container.querySelector('#pf-export-visa-ics')?.addEventListener('click', () => {
+    const prof = getState().profile || {};
+    const en = getLocale() !== 'vi';
+    if (!prof.visaExpiryDate) {
+      toast(en ? 'Please enter your Visa expiry date first.' : 'Vui lòng nhập Ngày hết hạn Visa trước.', 'warning');
+      container.querySelector('#pf-visa-expiry')?.focus();
+      return;
+    }
+    const ics = buildVisaExpiryIcs(prof.visaExpiryDate, prof.visa || 'Visa Nhật Bản');
+    if (ics) {
+      downloadIcsFile(`han-visa-${prof.visaExpiryDate}.ics`, ics);
+      toast(en ? 'Downloaded Visa reminder .ics file!' : 'Đã tải file nhắc hạn Visa .ics — nhập vào Google/Apple Calendar!', 'success');
+    }
   });
 
   container.querySelector('#pf-go-settings')?.addEventListener('click', () => {

@@ -234,3 +234,80 @@ export async function fetchLiveFxRates({ force = false, cacheTtlMs = FX_TTL_MS }
     return { rates: { ...FX_BASE_RATES }, source: 'offline', updatedAt: null };
   }
 }
+
+const QUAKE_TTL_MS = 2 * 60 * 1000;
+
+/**
+ * Maps P2PQuake JMA seismic intensity (Shindo * 10) codes to display labels and severity.
+ */
+export function shindoScaleInfo(scale) {
+  const s = Number(scale);
+  if (s >= 70) return { label: '7', jp: '震度7', level: 'extreme', color: '#7F1D1D', descVi: 'Cực mạnh — nguy cơ đổ sập cao, tìm nơi ẩn nấp ngay lập tức', descEn: 'Severe — extreme danger, take cover immediately' };
+  if (s >= 65) return { label: '6+', jp: '震度6強', level: 'extreme', color: '#991B1B', descVi: 'Rất mạnh — khó đứng vững, đề phòng sập nhà & sóng thần', descEn: 'Violent — hard to stand, watch for collapse & tsunami' };
+  if (s >= 60) return { label: '6-', jp: '震度6弱', level: 'high', color: '#B91C1C', descVi: 'Rất mạnh — không thể đứng thẳng, đồ đạc nặng đổ vỡ', descEn: 'Strong — heavy furniture falls, protect your head' };
+  if (s >= 55) return { label: '5+', jp: '震度5強', level: 'high', color: '#C2410C', descVi: 'Mạnh — nhiều đồ rơi, có thể mất điện/nước/gas', descEn: 'Strong — items fall, possible utility outages' };
+  if (s >= 50) return { label: '5-', jp: '震度5弱', level: 'moderate', color: '#D97706', descVi: 'Khá mạnh — hầu hết mọi người cảm thấy hoảng sợ', descEn: 'Moderate — widespread fear, secure loose objects' };
+  if (s >= 45) return { label: '4', jp: '震度4', level: 'moderate', color: '#CA8A04', descVi: 'Trung bình — đèn treo lắc mạnh, mọi người giật mình', descEn: 'Noticeable — hanging lights swing strongly' };
+  if (s >= 30) return { label: '3', jp: '震度3', level: 'low', color: '#2563EB', descVi: 'Nhẹ — cảm nhận rõ khi ở trong nhà', descEn: 'Light — felt clearly indoors' };
+  if (s >= 20) return { label: '2', jp: '震度2', level: 'low', color: '#0284C7', descVi: 'Rất nhẹ — người đang nghỉ ngơi cảm nhận được', descEn: 'Weak — felt by people at rest' };
+  if (s >= 10) return { label: '1', jp: '震度1', level: 'low', color: '#0D9488', descVi: 'Rất yếu — chỉ một số ít người cảm nhận', descEn: 'Minimal — felt by a few people' };
+  return { label: '—', jp: '震度不明', level: 'low', color: '#64748B', descVi: 'Chưa xác định cường độ', descEn: 'Intensity unknown' };
+}
+
+const TSUNAMI_MAP = {
+  None: { vi: 'Không có nguy cơ sóng thần', en: 'No tsunami threat', danger: false },
+  Unknown: { vi: 'Chưa rõ thông tin sóng thần', en: 'Tsunami status unknown', danger: false },
+  Checking: { vi: 'Đang kiểm tra nguy cơ sóng thần', en: 'Checking tsunami risk', danger: false },
+  NonEffective: { vi: 'Có thể có dao động nhẹ mặt biển', en: 'Slight sea-level changes possible', danger: false },
+  Watch: { vi: 'Chú ý sóng thần (津波注意報)', en: 'Tsunami Advisory', danger: true },
+  Warning: { vi: 'CẢNH BÁO SÓNG THẦN (津波警報)', en: 'Tsunami Warning', danger: true },
+};
+
+function normalizeQuakeEntry(item) {
+  const eq = item?.earthquake || {};
+  const hypo = eq.hypocenter || {};
+  const maxScale = Number(eq.maxScale ?? -1);
+  const scaleInfo = shindoScaleInfo(maxScale);
+  const tsKey = eq.domesticTsunami || 'Unknown';
+  const tsunami = TSUNAMI_MAP[tsKey] || TSUNAMI_MAP.Unknown;
+  const magnitude = Number(hypo.magnitude);
+  const depth = Number(hypo.depth);
+  return {
+    id: item?.id || `${eq.time || ''}_${hypo.name || ''}`,
+    time: eq.time || item?.time || '',
+    place: hypo.name || 'Không rõ tâm chấn',
+    magnitude: Number.isFinite(magnitude) && magnitude >= 0 ? magnitude.toFixed(1) : '—',
+    depthKm: Number.isFinite(depth) && depth >= 0 ? depth : null,
+    lat: Number.isFinite(Number(hypo.latitude)) && Number(hypo.latitude) >= -90 ? Number(hypo.latitude) : null,
+    lng: Number.isFinite(Number(hypo.longitude)) && Number(hypo.longitude) >= -180 ? Number(hypo.longitude) : null,
+    maxScale,
+    scaleInfo,
+    tsunami,
+  };
+}
+
+/**
+ * Fetches latest earthquake reports from P2PQuake API (free, no key). Never throws.
+ */
+export async function fetchLiveEarthquakes({ force = false, limit = 10, cacheTtlMs = QUAKE_TTL_MS } = {}) {
+  const cacheKey = 'p2pquake_551';
+  const cached = readCache(cacheKey, cacheTtlMs);
+  if (!force && cached?.fresh && Array.isArray(cached.data)) {
+    return { items: cached.data, source: 'cache', updatedAt: cached.updatedAt };
+  }
+
+  const safeLimit = Math.max(1, Math.min(20, Math.round(Number(limit) || 10)));
+  const url = `https://api.p2pquake.net/v2/history?codes=551&limit=${safeLimit}`;
+  try {
+    const json = await fetchJsonWithTimeout(url, DEFAULT_TIMEOUT_MS);
+    if (!Array.isArray(json)) throw new Error('invalid_quake_payload');
+    const items = json.map(normalizeQuakeEntry);
+    const updatedAt = writeCache(cacheKey, items);
+    return { items, source: 'live', updatedAt };
+  } catch {
+    if (Array.isArray(cached?.data) && cached.data.length > 0) {
+      return { items: cached.data, source: 'cache', updatedAt: cached.updatedAt };
+    }
+    return { items: [], source: 'offline', updatedAt: null };
+  }
+}
