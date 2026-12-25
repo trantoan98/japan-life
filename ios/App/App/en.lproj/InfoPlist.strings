@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "JAPAN LIFE";
+"NSLocationWhenInUseUsageDescription" = "JAPAN LIFE uses your location only when you choose to check local weather in Japan or find nearby hospitals, ward offices, and stations.";
+"NSMicrophoneUsageDescription" = "JAPAN LIFE uses the microphone only when you opt in to Japanese pronunciation and speaking practice.";
+"NSSpeechRecognitionUsageDescription" = "JAPAN LIFE uses speech recognition only to evaluate your Japanese speaking practice exercises.";

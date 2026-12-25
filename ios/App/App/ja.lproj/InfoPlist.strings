@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "JAPAN LIFE";
+"NSLocationWhenInUseUsageDescription" = "JAPAN LIFEは、日本の現在地の天気確認や、最寄りの病院・市区町村役所・駅の検索をユーザーが操作した場合にのみ位置情報を使用します。";
+"NSMicrophoneUsageDescription" = "JAPAN LIFEは、日本語の発音・会話練習機能を利用するときにのみマイクを使用します。";
+"NSSpeechRecognitionUsageDescription" = "JAPAN LIFEは、日本語スピーキング練習の確認のためにのみ音声認識を使用します。";

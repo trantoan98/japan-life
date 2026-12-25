@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "JAPAN LIFE";
+"NSLocationWhenInUseUsageDescription" = "O JAPAN LIFE usa sua localização apenas quando você escolhe consultar o clima local no Japão ou procurar hospitais, prefeituras e estações próximas.";
+"NSMicrophoneUsageDescription" = "O JAPAN LIFE usa o microfone apenas quando você ativa a prática de pronúncia e conversação em japonês.";
+"NSSpeechRecognitionUsageDescription" = "O JAPAN LIFE usa o reconhecimento de fala apenas para avaliar seus exercícios de conversação em japonês.";
