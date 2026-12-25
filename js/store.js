@@ -933,6 +933,7 @@ export function openModal({ title, bodyHtml, footerHtml = '', wide = false, onMo
     footerEl.classList.add('hidden');
   }
   overlay.classList.remove('hidden');
+  bodyEl.scrollTop = 0;
 
   if (!modalEscBound) {
     document.addEventListener('keydown', handleModalKeydown);

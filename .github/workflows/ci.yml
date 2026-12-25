@@ -25,6 +25,9 @@ jobs:
       - name: Syntax check (node --check)
         run: npm run lint
 
+      - name: Build mobile web bundle
+        run: node scripts/build-web.mjs --mobile
+
       - name: Run unit tests (node --test)
         run: node --test
 
@@ -47,9 +50,6 @@ jobs:
                     plistlib.load(fp)
                 print('OK PLIST:', f)
           "
-
-      - name: Build mobile web bundle
-        run: node scripts/build-web.mjs --mobile
 
       - name: Upload built web bundle
         uses: actions/upload-artifact@v4

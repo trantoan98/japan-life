@@ -11,7 +11,7 @@ import {
   exportDocument,
   sanitizeLocalAssetPath,
 } from '../store.js';
-import { setLeaveGuard } from '../app.js';
+import { setLeaveGuard } from '../shell.js';
 import { t, tData, getLocale } from '../i18n/index.js';
 import { getJSTTodayISO } from '../utils/date.js';
 import {

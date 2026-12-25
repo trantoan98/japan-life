@@ -944,3 +944,26 @@ describe('js/store.js', () => {
     });
   });
 });
+
+describe('js/shell.js', () => {
+  it('registers and dispatches shell handlers without circular imports', async () => {
+    const shell = await import('../js/shell.js');
+    assert.equal(shell.openLanguageModal(), undefined);
+    assert.equal(shell.switchLocale('ja'), undefined);
+
+    const calls = [];
+    shell.registerShellHandlers({
+      openLanguageModal: () => { calls.push('modal'); return 'opened'; },
+      switchLocale: (code) => { calls.push(`locale:${code}`); return code; },
+      applyTheme: (mode) => { calls.push(`theme:${mode}`); return mode; },
+      setLeaveGuard: (fn) => { calls.push(`guard:${typeof fn}`); return true; },
+    });
+
+    assert.equal(shell.openLanguageModal(), 'opened');
+    assert.equal(shell.switchLocale('ja'), 'ja');
+    assert.equal(shell.applyTheme('dark'), 'dark');
+    assert.equal(shell.setLeaveGuard(() => true), true);
+    assert.deepEqual(calls, ['modal', 'locale:ja', 'theme:dark', 'guard:function']);
+  });
+});
+

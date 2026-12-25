@@ -4,11 +4,13 @@ import {
   setLocale,
   getLocale,
   getLocaleMeta,
+  normalizeLocale,
   onLocaleChange,
   SUPPORTED_LOCALES,
   t,
   tData,
 } from './i18n/index.js';
+import { registerShellHandlers } from './shell.js';
 import {
   getState,
   updateState,
@@ -643,10 +645,21 @@ function rerenderCurrentRoute() {
 
 export function switchLocale(code) {
   const prev = getLocale();
+  const normalized = normalizeLocale(code, prev);
+  if (normalized !== prev && leaveGuard) {
+    let allowed = true;
+    try {
+      allowed = Boolean(leaveGuard());
+    } catch (err) {
+      console.error('[app] Leave guard error:', err);
+      allowed = true;
+    }
+    if (!allowed) return prev;
+  }
   updateState((st) => {
-    st.locale = code;
+    st.locale = normalized;
   });
-  const next = setLocale(code);
+  const next = setLocale(normalized);
   const meta = getLocaleMeta(next);
   if (prev === next) {
     renderStaticChrome();
@@ -680,6 +693,9 @@ export function openLanguageModal() {
       }).join('')}
     </div>
   `;
+
+  const toastContainer = document.getElementById('toast-container');
+  if (toastContainer) toastContainer.innerHTML = '';
 
   openModal({
     title: t('common.chooseLanguage'),
@@ -921,5 +937,12 @@ function init() {
   const initial = window.location.hash.replace('#', '') || 'home';
   navigate(initial, {}, { replace: true });
 }
+
+registerShellHandlers({
+  openLanguageModal,
+  switchLocale,
+  applyTheme,
+  setLeaveGuard,
+});
 
 init();

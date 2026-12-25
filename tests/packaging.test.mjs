@@ -94,7 +94,7 @@ describe('dist/ mobile build output', () => {
     assert.match(html, /object-src 'none'/);
     assert.match(html, /connect-src 'self' https:\/\/api\.open-meteo\.com https:\/\/open\.er-api\.com/);
 
-    assert.match(html, /<script\s+src=["']\.\/js\/config\.js["']\s*><\/script>/);
+    assert.match(html, /<script\s+src=["']\.\/js\/config\.js(?:\?[^"']*)?["']\s*><\/script>/);
     assert.ok(!html.includes('APP_CONFIG_PLACEHOLDER'), 'APP_CONFIG_PLACEHOLDER must not remain');
     assert.ok(!html.includes('role-switch-btn'), 'static role-switch-btn must not exist');
 
