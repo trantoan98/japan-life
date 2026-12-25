@@ -49,6 +49,16 @@ import {
 import { PDF_RESOURCES } from '../data/academy.js';
 import { applyTheme, openLanguageModal, switchLocale } from '../shell.js';
 import { buildVisaExpiryIcs, downloadIcsFile } from '../utils/ics.js';
+import {
+  getSupabaseConfig,
+  saveSupabaseConfig,
+  getCloudSession,
+  signOutCloud,
+  isServerAdminSession,
+  buildOAuthLoginUrl,
+  pushUserProgress,
+  pullUserProgress,
+} from '../services/supabase.js';
 
 const LEGAL_LAST_UPDATED = '2026-12-25';
 const APP_VERSION = '1.0.0';
@@ -1124,6 +1134,39 @@ export function renderSettings(container, navigate) {
         </div>
       </section>
 
+      <!-- Cloud Account & Sync (Supabase) Card -->
+      <section class="card stack">
+        ${(() => {
+          const cfg = getSupabaseConfig();
+          const session = getCloudSession();
+          const isEnSt = getLocale() !== 'vi';
+          const srvAdmin = isServerAdminSession(session);
+          return `
+            <div class="row-between" style="flex-wrap:wrap;gap:8px">
+              <div>
+                <h2 style="margin:0;font-size:16px">☁️ ${isEnSt ? 'Cloud Account & Sync (Supabase)' : 'Tài khoản đám mây & Đồng bộ (Supabase)'}</h2>
+                <p class="text-xs text-muted" style="margin:4px 0 0">${isEnSt ? 'Sync Flashcards, exams & progress across devices. Supports Email, Google & LINE Login.' : 'Đồng bộ Flashcard, điểm thi & tiến độ giữa điện thoại và máy tính. Hỗ trợ Email, Google & LINE Login.'}</p>
+              </div>
+              <span class="tag ${session ? 'tag-matcha' : (cfg.url ? 'tag-indigo' : '')}">
+                ${session ? (srvAdmin ? 'Admin (JWT)' : (isEnSt ? 'Signed in' : 'Đã đăng nhập')) : (cfg.url ? (isEnSt ? 'Configured' : 'Đã cấu hình') : (isEnSt ? 'Local Only' : 'Chế độ ngoại tuyến'))}
+              </span>
+            </div>
+            <div class="grid-2" style="gap:8px">
+              <input id="sb-url" class="input mono" type="url" placeholder="https://your-project.supabase.co" value="${escapeHtml(cfg.url)}" aria-label="Supabase Project URL" />
+              <input id="sb-anon" class="input mono" type="password" placeholder="Supabase Anon Key (public)" value="${escapeHtml(cfg.anonKey)}" aria-label="Supabase Anon Key" />
+            </div>
+            <div class="row-wrap" style="gap:8px">
+              <button type="button" class="btn btn-secondary btn-sm" id="sb-save-cfg">${isEnSt ? 'Save Config' : 'Lưu cấu hình'}</button>
+              <button type="button" class="btn btn-indigo btn-sm" id="sb-oauth-google">Google Login</button>
+              <button type="button" class="btn btn-matcha btn-sm" id="sb-oauth-line">LINE Login</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="sb-sync-push">↑ ${isEnSt ? 'Push Sync' : 'Đẩy lên Cloud'}</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="sb-sync-pull">↓ ${isEnSt ? 'Pull Sync' : 'Tải từ Cloud'}</button>
+              ${session ? `<button type="button" class="btn btn-ghost btn-sm" style="color:var(--danger)" id="sb-signout">${isEnSt ? 'Sign Out' : 'Đăng xuất'}</button>` : ''}
+            </div>
+          `;
+        })()}
+      </section>
+
       <!-- Backup & Restore Card -->
       <section class="card stack">
         <div>
@@ -1203,6 +1246,65 @@ export function renderSettings(container, navigate) {
         toast(t('common.saved'), 'success');
       }
     });
+  });
+
+  container.querySelector('#sb-save-cfg')?.addEventListener('click', () => {
+    const url = container.querySelector('#sb-url')?.value || '';
+    const anonKey = container.querySelector('#sb-anon')?.value || '';
+    const res = saveSupabaseConfig({ url, anonKey });
+    if (!res.ok) {
+      toast('Supabase URL must start with https://', 'warning');
+      return;
+    }
+    toast(res.configured ? 'Đã lưu cấu hình Supabase!' : 'Đã xóa cấu hình Supabase (chế độ offline).', 'success');
+    renderSettings(container, navigate);
+  });
+  container.querySelector('#sb-oauth-google')?.addEventListener('click', () => {
+    const dest = buildOAuthLoginUrl('google');
+    if (!dest) {
+      toast('Vui lòng cấu hình Supabase Project URL & Anon Key trước.', 'warning');
+      return;
+    }
+    openExternalUrl(dest);
+  });
+  container.querySelector('#sb-oauth-line')?.addEventListener('click', () => {
+    const dest = buildOAuthLoginUrl('line');
+    if (!dest) {
+      toast('Vui lòng cấu hình Supabase Project URL & Anon Key trước.', 'warning');
+      return;
+    }
+    openExternalUrl(dest);
+  });
+  container.querySelector('#sb-sync-push')?.addEventListener('click', async () => {
+    try {
+      const res = await pushUserProgress(getState());
+      toast(res.ok ? 'Đã đồng bộ dữ liệu lên Cloud!' : 'Vui lòng đăng nhập Supabase trước khi đồng bộ.', res.ok ? 'success' : 'warning');
+    } catch (err) {
+      toast(`Sync error: ${err?.message || 'failed'}`, 'error');
+    }
+  });
+  container.querySelector('#sb-sync-pull')?.addEventListener('click', async () => {
+    try {
+      const res = await pullUserProgress();
+      if (!res.ok || !res.state) {
+        toast('Chưa có dữ liệu đồng bộ trên Cloud hoặc chưa đăng nhập.', 'warning');
+        return;
+      }
+      const imported = importStateJSON(JSON.stringify(res.state));
+      if (imported?.ok) {
+        toast('Đã tải tiến độ từ Cloud!', 'success');
+        renderSettings(container, navigate);
+      } else {
+        toast('Dữ liệu Cloud không hợp lệ.', 'error');
+      }
+    } catch (err) {
+      toast(`Sync error: ${err?.message || 'failed'}`, 'error');
+    }
+  });
+  container.querySelector('#sb-signout')?.addEventListener('click', () => {
+    signOutCloud();
+    toast('Đã đăng xuất tài khoản Cloud.', 'info');
+    renderSettings(container, navigate);
   });
 
   container.querySelector('#st-export-json')?.addEventListener('click', async () => {
